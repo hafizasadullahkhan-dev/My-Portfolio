@@ -125,19 +125,23 @@ export default async function handler(req, res) {
   const missing = requiredEnv.filter((key) => !process.env[key]);
 
   if (missing.length > 0) {
+    console.error("Contact API missing env vars:", missing.join(", "));
     return res.status(500).json({
       message: "Email service is not configured. Please email directly."
     });
   }
 
   try {
+    const pass = String(process.env.SMTP_PASS || "").replace(/\s+/g, "");
+
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.gmail.com",
       port: Number(process.env.SMTP_PORT || 587),
       secure: false,
+      requireTLS: true,
       auth: {
         user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS
+        pass
       },
       connectionTimeout: 8000,
       greetingTimeout: 8000,
@@ -153,7 +157,8 @@ export default async function handler(req, res) {
     });
 
     return res.status(200).json({ message: "Message sent successfully!" });
-  } catch {
+  } catch (error) {
+    console.error("Contact API SMTP error:", error?.message || error);
     return res.status(500).json({
       message: "Failed to send message. Please try again or email directly."
     });
