@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafiz Asadullah Khan — Full-Stack Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0f172a;
+      --muted:#475569;
+      --accent:#0369a1;
+      --bright:#38bdf8;
+      --emerald:#10b981;
+      --line:#e2e8f0;
+      --soft:#f8fafc;
+      --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+      --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+
+    *,*::before,*::after{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    body{
+      font-family:var(--font);
+      background:#e2e8f0;
+      color:var(--ink);
+      font-size:10pt;
+      line-height:1.5;
+      padding:24px 0;
+    }
+
+    a{color:inherit;text-decoration:none;}
+
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:0 auto;
+      background:#fff;
+      padding:11mm 12mm 9mm;
+      box-shadow:0 22px 55px rgba(15,23,42,.2);
+      position:relative;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0;
+      height:3px;
+      background:linear-gradient(90deg,var(--bright),var(--emerald));
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      gap:6mm;
+      padding-bottom:5mm;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+
+    .header::after{
+      content:"";
+      position:absolute;
+      left:0; bottom:-1px;
+      width:45mm; height:3px;
+      border-radius:3px;
+      background:linear-gradient(90deg,var(--bright),var(--emerald));
+    }
+
+    .photo{
+      width:26mm; height:26mm;
+      flex-shrink:0;
+      border-radius:50%;
+      padding:2px;
+      background:linear-gradient(135deg,var(--bright),var(--emerald));
+      box-shadow:0 8px 20px rgba(2,132,199,.22);
+    }
+
+    .photo img{
+      width:100%; height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid #fff;
+      display:block;
+    }
+
+    .photo-fallback{
+      display:none;
+      width:100%; height:100%;
+      border-radius:50%;
+      border:2px solid #fff;
+      background:#f1f5f9;
+      color:var(--accent);
+      font-weight:800;
+      font-size:11pt;
+      letter-spacing:.5px;
+    }
+
+    .photo.no-img .photo-fallback{
+      display:grid;
+      place-items:center;
+    }
+
+    .head-info{flex:1;min-width:0;}
+
+    h1{
+      font-size:23pt;
+      font-weight:800;
+      letter-spacing:-.5px;
+      line-height:1.08;
+    }
+
+    .role{
+      font-size:11.5pt;
+      font-weight:700;
+      color:var(--accent);
+      margin-top:1mm;
+    }
+
+    .tagline{
+      font-size:9.6pt;
+      color:var(--muted);
+      margin-top:1.5mm;
+    }
+
+    .contact-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.5mm 5mm;
+      margin-top:3mm;
+      font-size:9pt;
+      color:var(--muted);
+    }
+
+    .contact-row a{
+      color:var(--accent);
+      font-weight:600;
+    }
+
+    .contact-row span{white-space:nowrap;}
+
+    .sec{margin-top:5.5mm;}
+
+    .sec-title{
+      font-family:var(--mono);
+      font-size:9.2pt;
+      font-weight:700;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+      color:var(--accent);
+      display:flex;
+      align-items:center;
+      gap:2mm;
+      margin-bottom:2.5mm;
+    }
+
+    .sec-title::before{
+      content:"";
+      width:4mm; height:2mm;
+      border-radius:2mm;
+      background:linear-gradient(90deg,var(--bright),var(--emerald));
+    }
+
+    .summary{
+      font-size:9.8pt;
+      color:var(--muted);
+      line-height:1.55;
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-left:3px solid var(--accent);
+      border-radius:0 2mm 2mm 0;
+      padding:3mm 4mm;
+    }
+
+    .summary strong{color:var(--ink);font-weight:700;}
+
+    .skills{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:2mm 7mm;
+      font-size:9.4pt;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .skills strong{color:var(--ink);font-weight:700;}
+
+    .card{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:2.5mm;
+      padding:3.2mm 4mm;
+      margin-bottom:3mm;
+      break-inside:avoid;
+    }
+
+    .card:last-child{margin-bottom:0;}
+
+    .card-top{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:4mm;
+      flex-wrap:wrap;
+    }
+
+    .card h3{
+      font-size:11pt;
+      font-weight:800;
+      line-height:1.25;
+    }
+
+    .card h3 .soft{
+      font-weight:600;
+      color:var(--muted);
+      font-size:9.4pt;
+    }
+
+    .badge{
+      display:inline-block;
+      font-family:var(--mono);
+      font-size:7.4pt;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      padding:.6mm 2mm;
+      border-radius:999px;
+      margin-left:1.5mm;
+      vertical-align:1px;
+    }
+
+    .badge.live{background:rgba(16,185,129,.14);color:#047857;border:1px solid rgba(16,185,129,.4);}
+    .badge.ai{background:rgba(168,85,247,.12);color:#7e22ce;border:1px solid rgba(168,85,247,.35);}
+    .badge.ecom{background:rgba(2,132,199,.1);color:#0369a1;border:1px solid rgba(2,132,199,.35);}
+
+    .links{
+      font-family:var(--mono);
+      font-size:8.2pt;
+      font-weight:600;
+      color:var(--accent);
+      white-space:nowrap;
+    }
+
+    .links .sep{color:#94a3b8;margin:0 1.2mm;}
+
+    .stack{
+      font-family:var(--mono);
+      font-size:8.2pt;
+      color:var(--accent);
+      margin:1.4mm 0 2mm;
+      line-height:1.45;
+    }
+
+    .bullets{list-style:none;}
+
+    .bullets li{
+      position:relative;
+      padding-left:4mm;
+      font-size:9.5pt;
+      line-height:1.5;
+      color:var(--muted);
+      margin-bottom:1.2mm;
+    }
+
+    .bullets li:last-child{margin-bottom:0;}
+
+    .bullets li::before{
+      content:"";
+      position:absolute;
+      left:.5mm;
+      top:1.9mm;
+      width:1.4mm; height:1.4mm;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--bright),var(--emerald));
+    }
+
+    .bullets strong{color:var(--ink);font-weight:700;}
+
+    .date{
+      font-family:var(--mono);
+      font-size:8.2pt;
+      font-weight:600;
+      color:var(--accent);
+      white-space:nowrap;
+    }
+
+    .subline{
+      font-size:9.2pt;
+      color:var(--muted);
+      margin-top:.6mm;
+    }
+
+    .bottom-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4mm;
+      margin-top:5mm;
+    }
+
+    .bottom-grid .card{margin-bottom:0;}
+
+    .bottom-grid h4{
+      font-size:10pt;
+      font-weight:800;
+      margin-bottom:1mm;
+    }
+
+    .bottom-grid p{
+      font-size:9.2pt;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .bottom-grid strong{color:var(--ink);}
+
+    .foot{
+      margin-top:auto;
+      padding-top:4mm;
+      border-top:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:2mm 5mm;
+      font-size:9pt;
+      color:var(--muted);
+    }
+
+    .foot a{color:var(--accent);font-weight:700;}
+
+    .print-btn{
+      position:fixed;
+      top:16px; right:16px;
+      z-index:50;
+      border:none;
+      cursor:pointer;
+      font-family:var(--font);
+      font-weight:700;
+      font-size:9.2pt;
+      color:#fff;
+      padding:2.8mm 5.5mm;
+      border-radius:999px;
+      background:linear-gradient(135deg,#0284c7,#059669);
+      box-shadow:0 10px 24px rgba(2,132,199,.35);
+      transition:transform .2s;
+    }
+
+    .print-btn:hover{transform:translateY(-2px);}
+
+    .hint{
+      position:fixed;
+      right:16px; bottom:16px;
+      z-index:50;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:3mm;
+      padding:2.6mm 3.6mm;
+      font-size:8.2pt;
+      color:var(--muted);
+      max-width:64mm;
+      box-shadow:0 10px 26px rgba(15,23,42,.14);
+      line-height:1.5;
+    }
+
+    .hint strong{color:var(--ink);}
+
+    @page{size:A4;margin:0;}
+
+    @media print{
+      body{background:#fff;padding:0;}
+      .page{margin:0;box-shadow:none;}
+      .print-btn,.hint{display:none!important;}
+    }
+
+    @media screen and (max-width:850px){
+      body{padding:12px;}
+      .page{width:100%;min-height:auto;padding:18px;}
+      .header{flex-direction:column;text-align:center;gap:3mm;}
+      .header::after{left:50%;transform:translateX(-50%);}
+      .contact-row{justify-content:center;}
+      .skills{grid-template-columns:1fr;}
+      .bottom-grid{grid-template-columns:1fr;}
+      .card-top{flex-direction:column;gap:1mm;}
+      .print-btn{top:10px;right:10px;}
+      .hint{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+  <button type="button" class="print-btn" id="print-btn">⬇ Download PDF</button>
+
+  <div class="hint">
+    <strong>PDF banane ke liye:</strong> Print → Destination: <em>Save as PDF</em> → Margins: <em>None</em> → Background graphics <em>ON</em>.
+  </div>
+
+  <main class="page">
+
+    <header class="header">
+      <div class="photo">
+        <img
+          id="profile-photo"
+          src="assets/profile.jpg"
+          alt="Hafiz Asadullah Khan"
+        >
+        <span class="photo-fallback" aria-hidden="true">HAK</span>
+      </div>
+
+      <div class="head-info">
+        <h1>Hafiz Asadullah Khan</h1>
+        <p class="role">Full-Stack Web Developer</p>
+        <p class="tagline">
+          I build secure, scalable and production-ready web applications with React, Node.js, Express and MongoDB.
+        </p>
+        <div class="contact-row">
+          <span>Sahiwal, Pakistan (Remote)</span>
+          <span><a href="tel:+923447550794">+92 344 7550794</a></span>
+          <span><a href="mailto:hafizasadullahkhan.dev@gmail.com">hafizasadullahkhan.dev@gmail.com</a></span>
+          <span><a href="https://hafizasadullahkhan.dev" target="_blank" rel="noopener noreferrer">hafizasadullahkhan.dev</a></span>
+          <span><a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <span><a href="https://www.linkedin.com/in/hafiz-asadullah-khan-dev-302052455/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec">
+      <h2 class="sec-title">About Me</h2>
+      <p class="summary">
+        <strong>Full-Stack Web Developer</strong> with hands-on experience building and deploying
+        <strong>3 live production applications</strong>. I focus on clean architecture, strong security
+        (JWT auth, rate limiting, XSS protection) and smooth, mobile-friendly UI/UX for real users.
+      </p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">Skills</h2>
+      <div class="skills">
+        <p><strong>Frontend:</strong> React 18, Vite 5, Tailwind CSS v4, JavaScript (ES6+), HTML5, CSS3</p>
+        <p><strong>Backend:</strong> Node.js 20, Express 4, REST APIs, JWT, bcryptjs, Nodemailer</p>
+        <p><strong>Database &amp; DevOps:</strong> MongoDB Atlas, Mongoose, Docker, Vercel, Hostless, Git &amp; GitHub</p>
+        <p><strong>Security:</strong> Helmet, CSP, CORS whitelist, Rate limiting, XSS sanitization, HPP</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">Featured Projects</h2>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>TaskMaster Pro <span class="badge live">Live</span></h3>
+          <span class="links">
+            <a href="https://taskmaster-pro-brown.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/hafizasadullahkhan-dev/TaskMaster-Pro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </span>
+        </div>
+        <p class="stack">React 18 · Vite 5 · Tailwind v4 · Node 20 · Express · MongoDB Atlas · JWT · Docker</p>
+        <ul class="bullets">
+          <li>Full-stack task manager with <strong>JWT + bcrypt auth</strong>, secure email password reset, recurring tasks and a calendar history view.</li>
+          <li>Real-time reminders using <strong>Web Audio API</strong> ringtone with snooze/dismiss, plus hardened API: Helmet, rate limits, XSS sanitizer, 10KB payload cap.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Smart AI Article Summarizer <span class="badge ai">AI</span></h3>
+          <span class="links">
+            <a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </span>
+        </div>
+        <p class="stack">React · Vite · Node.js · Express · Google Gemini API · Docker</p>
+        <ul class="bullets">
+          <li>AI summarization tool with <strong>Short, Medium and Long</strong> summary modes powered by Google Gemini API.</li>
+          <li>Rate-limited and Dockerized backend for reliable, consistent cloud deployment.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Sweet Crumbs Bakery <span class="badge ecom">E-Commerce</span></h3>
+          <span class="links">
+            <a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </span>
+        </div>
+        <p class="stack">HTML5 · CSS3 · JavaScript · Node.js · Express · MongoDB Atlas · Helmet</p>
+        <ul class="bullets">
+          <li>Responsive bakery storefront with smart cart and direct <strong>WhatsApp checkout</strong> for real order conversion.</li>
+          <li>Product and order APIs backed by MongoDB Atlas, protected with Helmet, XSS filtering and rate limiting.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">Experience</h2>
+      <article class="card">
+        <div class="card-top">
+          <h3>Full-Stack Web Developer <span class="soft">— Freelance &amp; Self-Directed</span></h3>
+          <span class="date">2024 – Present</span>
+        </div>
+        <p class="subline">Remote · International clients &amp; product builds</p>
+        <ul class="bullets">
+          <li>Build complete web apps end to end: architecture, database design, secure REST APIs, React interfaces and cloud deployment.</li>
+          <li>Follow security-first habits on every project: authentication, input validation, rate limiting and safe environment variables.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="bottom-grid">
+      <article class="card">
+        <h4>Education</h4>
+        <p><strong>Intermediate in Computer Science (ICS)</strong><br>Punjab College, Sahiwal · 2025 – 2026</p>
+      </article>
+
+      <article class="card">
+        <h4>Languages</h4>
+        <p><strong>English</strong> — Professional Working Proficiency<br><strong>Urdu</strong> — Native</p>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <span>Available for freelance &amp; full-time international roles</span>
+      <span><a href="https://hafizasadullahkhan.dev" target="_blank" rel="noopener noreferrer">hafizasadullahkhan.dev</a></span>
+    </footer>
+
+  </main>
+
+  <script src="js/resume.js" defer></script>
+</body>
+</html>
