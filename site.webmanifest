@@ -1,0 +1,16 @@
+{
+  "name": "Hafiz Asadullah Khan — Full-Stack Web Developer",
+  "short_name": "Asadullah.dev",
+  "description": "Portfolio of Hafiz Asadullah Khan — secure, scalable full-stack web applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d19",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "assets/profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

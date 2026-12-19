@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Hafiz Asadullah Khan — Full-Stack Web Developer building secure, scalable, and high-performance web applications with React, Node.js, Express, and MongoDB.">
+  <meta name="author" content="Hafiz Asadullah Khan">
+  <meta name="theme-color" content="#070d19">
+
+  <link rel="canonical" href="https://hafizasadullahkhan.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hafiz Asadullah Khan | Full-Stack Web Developer">
+  <meta property="og:description" content="Portfolio of Hafiz Asadullah Khan — Full-Stack Developer specializing in secure, production-ready web applications.">
+  <meta property="og:image" content="https://hafizasadullahkhan.dev/assets/og-image.jpg">
+  <meta property="og:url" content="https://hafizasadullahkhan.dev/">
+  <meta property="og:site_name" content="Hafiz Asadullah Khan Portfolio">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hafiz Asadullah Khan | Full-Stack Web Developer">
+  <meta name="twitter:description" content="Secure, scalable, and modern full-stack web applications.">
+  <meta name="twitter:image" content="https://hafizasadullahkhan.dev/assets/og-image.jpg">
+
+  <title>Hafiz Asadullah Khan | Full-Stack Web Developer</title>
+
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070d19'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%2338bdf8' font-family='Arial' font-weight='bold'>H</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/profile.jpg">
+
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hafiz Asadullah Khan",
+    "jobTitle": "Full-Stack Web Developer",
+    "url": "https://hafizasadullahkhan.dev",
+    "email": "mailto:hafizasadullahkhan.dev@gmail.com",
+    "telephone": "+923447550794",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sahiwal",
+      "addressCountry": "PK"
+    },
+    "sameAs": [
+      "https://github.com/hafizasadullahkhan-dev",
+      "https://linkedin.com/in/hafizasadullahkhan",
+      "https://hafizasadullahkhan.dev"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      JavaScript is disabled. Core content is still accessible, but interactive features like theme toggle and contact form require JavaScript.
+    </div>
+  </noscript>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Hafiz Asadullah Khan Home">
+        <span class="logo-mark">H</span>
+        <span class="logo-text">Asadullah<span class="accent">.dev</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero section" id="home">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Available for international freelance & full-time roles
+          </div>
+
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Hafiz <span class="gradient-text">Asadullah Khan</span></h1>
+          <h2 class="typing-wrapper">
+            <span id="typing-text" aria-live="polite">Full-Stack Web Developer</span><span class="cursor" aria-hidden="true">|</span>
+          </h2>
+
+          <p class="hero-description">
+            I architect and build secure, scalable, and high-performance web applications using
+            <strong>React</strong>, <strong>Node.js</strong>, <strong>Express</strong>, and <strong>MongoDB</strong>.
+            Security-first mindset, clean architecture, and pixel-perfect UI/UX are at the core of everything I ship.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="button primary-button">Explore My Work</a>
+            <a href="assets/resume.pdf" class="button secondary-button" target="_blank" rel="noopener noreferrer">View Resume</a>
+            <a href="https://wa.me/923447550794?text=Hi%20Asadullah%2C%20I%27d%20like%20to%20discuss%20a%20project." class="button ghost-button" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/hafizasadullahkhan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="mailto:hafizasadullahkhan.dev@gmail.com" aria-label="Email">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="avatar-ring">
+            <img src="assets/profile.jpg" alt="Portrait of Hafiz Asadullah Khan" width="360" height="360" decoding="async" fetchpriority="high">
+          </div>
+          <div class="floating-badge badge-1">
+            <strong>3+</strong>
+            <span>Live Projects</span>
+          </div>
+          <div class="floating-badge badge-2">
+            <strong>100%</strong>
+            <span>Security-First</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar container" aria-label="Highlights">
+      <div class="stat-item">
+        <span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span>
+        <p>Production Projects</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
+        <p>Technologies Mastered</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
+        <p>Clean Architecture</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="24">0</span><span class="stat-plus">/7</span>
+        <p>Learning & Building</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <p class="eyebrow">Get to know me</p>
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-grid">
+          <div class="about-content">
+            <p>
+              I'm <strong>Hafiz Asadullah Khan</strong>, a Full-Stack Web Developer based in Sahiwal, Pakistan,
+              focused on delivering secure, scalable, and production-ready web applications for international clients.
+            </p>
+            <p>
+              My expertise spans modern frontend development with <strong>React 18 + Vite + Tailwind CSS</strong>
+              and robust backend architecture with <strong>Node.js, Express, and MongoDB Atlas</strong>.
+              I prioritize JWT authentication, rate limiting, XSS sanitization, and clean REST API design.
+            </p>
+            <p>
+              From AI-powered tools to full e-commerce systems and productivity apps, I turn complex requirements
+              into smooth, human-friendly digital experiences.
+            </p>
+
+            <div class="quick-info">
+              <div><span>Location:</span> Sahiwal, Pakistan</div>
+              <div><span>Education:</span> ICS — Punjab College (2025–2026)</div>
+              <div><span>Email:</span> hafizasadullahkhan.dev@gmail.com</div>
+              <div><span>Phone:</span> +92 344 7550794</div>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <h3>Core Principles</h3>
+            <ul class="principle-list">
+              <li><strong>Security-First:</strong> Helmet, CSP, XSS sanitization, JWT & rate limiting by default.</li>
+              <li><strong>Clean Architecture:</strong> Modular monorepo structure, readable code, scalable APIs.</li>
+              <li><strong>Performance:</strong> Fast Vite builds, optimized assets, and responsive UX.</li>
+              <li><strong>Reliability:</strong> Dockerized deployments, health checks, and production monitoring.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alternate-section" id="skills">
+      <div class="container">
+        <p class="eyebrow">What I work with</p>
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>Frontend Engineering</h3>
+            <p>React 18, Vite 5, Tailwind CSS v4, Context API, React Router v6, HTML5, CSS3, JavaScript (ES6+), Responsive UI/UX.</p>
+            <div class="tech-tags">
+              <span>React</span><span>Vite</span><span>Tailwind</span><span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🛡️</div>
+            <h3>Backend & Security</h3>
+            <p>Node.js 20 ESM, Express 4, JWT + bcryptjs, express-validator, Helmet, CORS whitelisting, express-rate-limit, XSS sanitization, HPP.</p>
+            <div class="tech-tags">
+              <span>Node.js</span><span>Express</span><span>JWT</span><span>Security</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🗄️</div>
+            <h3>Database & DevOps</h3>
+            <p>MongoDB Atlas, Mongoose, Docker, docker-compose, Vercel, Hostless, Git & GitHub, environment management.</p>
+            <div class="tech-tags">
+              <span>MongoDB</span><span>Mongoose</span><span>Docker</span><span>Vercel</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🤖</div>
+            <h3>AI & Integrations</h3>
+            <p>Google Gemini API integration, Nodemailer transactional emails, Web Audio API, REST APIs, third-party service integration.</p>
+            <div class="tech-tags">
+              <span>Gemini API</span><span>Nodemailer</span><span>REST API</span><span>Web Audio</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="eyebrow">Production work</p>
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="filter-bar" role="tablist" aria-label="Project filters">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI</button>
+          <button type="button" class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card featured" data-category="fullstack">
+            <div class="project-visual visual-taskmaster" aria-hidden="true">
+              <span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span>
+              <span class="visual-title">TaskMaster Pro — Live</span>
+            </div>
+            <div class="project-header">
+              <span class="project-badge live">● Live Production</span>
+              <h3>TaskMaster Pro</h3>
+            </div>
+            <p>
+              Full-stack task management application with JWT auth, email password reset (SHA-256 token),
+              recurring tasks, custom reminders with continuous Web Audio ringtone, and calendar history view.
+            </p>
+            <p class="project-tech">React 18 · Vite 5 · Tailwind v4 · Node 20 · Express · MongoDB Atlas · JWT · Docker</p>
+            <div class="project-links">
+              <a href="https://taskmaster-pro-brown.vercel.app" class="project-link primary" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+              <a href="https://github.com/hafizasadullahkhan-dev/TaskMaster-Pro" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
+              <a href="https://taskmaster-pro.hostless.app/api/health" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div class="project-visual visual-ai" aria-hidden="true">
+              <span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span>
+              <span class="visual-title">Smart AI Summarizer</span>
+            </div>
+            <div class="project-header">
+              <span class="project-badge ai">AI Powered</span>
+              <h3>Smart AI Article Summarizer</h3>
+            </div>
+            <p>
+              AI-driven article summarization tool powered by Google Gemini API. Supports short, medium,
+              and long summaries with rate limiting, Docker containerization, and secure API handling.
+            </p>
+            <p class="project-tech">React · Vite · Node.js · Express · Google Gemini API · Docker</p>
+            <div class="project-links">
+              <a href="https://github.com/hafizasadullahkhan-dev" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ecommerce">
+            <div class="project-visual visual-bakery" aria-hidden="true">
+              <span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span>
+              <span class="visual-title">Sweet Crumbs Bakery</span>
+            </div>
+            <div class="project-header">
+              <span class="project-badge ecom">E-Commerce</span>
+              <h3>Sweet Crumbs Bakery</h3>
+            </div>
+            <p>
+              Full-featured bakery e-commerce platform with smart cart, WhatsApp checkout integration,
+              MongoDB Atlas backend, Helmet security, XSS protection, and rate limiting.
+            </p>
+            <p class="project-tech">HTML5 · CSS3 · JavaScript · Node.js · Express · MongoDB Atlas · Helmet</p>
+            <div class="project-links">
+              <a href="https://github.com/hafizasadullahkhan-dev" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="fullstack">
+            <div class="project-visual visual-portfolio" aria-hidden="true">
+              <span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span>
+              <span class="visual-title">Personal Portfolio v2</span>
+            </div>
+            <div class="project-header">
+              <span class="project-badge live">● Live</span>
+              <h3>Personal Portfolio</h3>
+            </div>
+            <p>
+              High-security, ultra-fast personal portfolio with strict CSP headers, dark/light theme,
+              Vercel Serverless contact API with Nodemailer, rate limiting, and honeypot protection.
+            </p>
+            <p class="project-tech">HTML5 · CSS3 · JavaScript · Vercel Serverless · Nodemailer</p>
+            <div class="project-links">
+              <a href="https://github.com/hafizasadullahkhan-dev" class="project-link" target="_blank" rel="noopener noreferrer">View Source →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alternate-section" id="journey">
+      <div class="container">
+        <p class="eyebrow">Experience & Education</p>
+        <h2 class="section-title">My Journey</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">2025 – 2026</span>
+            <h3>ICS — Punjab College, Sahiwal</h3>
+            <p>Studying Intermediate in Computer Science, building strong foundations in programming and problem-solving.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">2024 – Present</span>
+            <h3>Full-Stack Developer & Freelancer</h3>
+            <p>Building and deploying production-ready web applications for international clients with React, Node.js, Express, and MongoDB Atlas.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">Ongoing</span>
+            <h3>Security & Architecture Focus</h3>
+            <p>Continuously mastering OWASP security practices, clean architecture, Docker deployment, and scalable cloud solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="eyebrow">Let's connect</p>
+        <h2 class="section-title">Start a Project</h2>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Let's build something secure & impactful.</h3>
+            <p>Available for freelance projects, long-term collaborations, and international opportunities.</p>
+
+            <div class="contact-item">
+              <span>Email</span>
+              <button type="button" class="copy-btn" data-copy="hafizasadullahkhan.dev@gmail.com">
+                hafizasadullahkhan.dev@gmail.com
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span>Phone / WhatsApp</span>
+              <button type="button" class="copy-btn" data-copy="+923447550794">
+                +92 344 7550794
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span>Location</span>
+              <p>Sahiwal, Pakistan (Working Globally)</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="startedAt" name="startedAt" value="">
+
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required minlength="2" maxlength="80" placeholder="John Doe" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required maxlength="120" placeholder="john@company.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required minlength="3" maxlength="120" placeholder="Project Inquiry">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Tell me about your project, timeline, and goals..."></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="button primary-button full-width">Send Message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>
+        &copy; <span id="current-year"></span>
+        <strong>Hafiz Asadullah Khan</strong>. MIT License. All rights reserved.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/hafizasadullahkhan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://hafizasadullahkhan.dev" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
