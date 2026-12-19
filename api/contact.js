@@ -5,7 +5,6 @@ const MAX_REQUESTS = 5;
 const MAX_PAYLOAD_BYTES = 12000;
 const ipRequests = new Map();
 
-// Rate limiting logic (same as before)
 function isRateLimited(ip) {
   const now = Date.now();
   const record = ipRequests.get(ip) || { count: 0, start: now };
@@ -23,18 +22,20 @@ function isRateLimited(ip) {
   return record.count > MAX_REQUESTS;
 }
 
-// Sanitization helpers (same as before)
 function stripCrlf(str) {
   return String(str || "").replace(/[\r\n]+/g, " ");
 }
+
 function sanitize(str, allowNewlines = false) {
   let value = String(str || "").replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim();
   if (!allowNewlines) value = stripCrlf(value);
   return value;
 }
+
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
+
 function isAllowedOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true;
@@ -104,7 +105,6 @@ export default async function handler(req, res) {
     const fromAddress = process.env.MAIL_FROM || "Portfolio Contact <onboarding@resend.dev>";
     const toAddress = process.env.MAIL_TO || process.env.SMTP_USER;
 
-    // IMPORTANT: await the send operation!
     const { error } = await resend.emails.send({
       from: fromAddress,
       to: [toAddress],
