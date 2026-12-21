@@ -1,5 +1,43 @@
 "use strict";
 
+// ===== Auto Dynamic Data =====
+const CURRENT_YEAR = new Date().getFullYear();
+const EXP_START_YEAR = 2026;
+const EXP_YEARS = Math.max(1, CURRENT_YEAR - EXP_START_YEAR);
+
+document.querySelectorAll("#current-year, [data-current-year]").forEach((el) => {
+  el.textContent = String(CURRENT_YEAR);
+});
+
+document.querySelectorAll("[data-exp-range]").forEach((el) => {
+  el.textContent = `${EXP_START_YEAR} – Present`;
+});
+
+document.querySelectorAll("[data-exp-years]").forEach((el) => {
+  el.textContent = `${EXP_YEARS}+`;
+});
+
+// Dynamic stats before counter animation
+const projectCount = Math.max(1, document.querySelectorAll(".project-card").length);
+const techSet = new Set();
+document.querySelectorAll(".tech-tags span").forEach((el) => {
+  const txt = el.textContent.trim();
+  if (txt) techSet.add(txt);
+});
+const techCount = Math.max(1, techSet.size);
+
+document.querySelectorAll('[data-dynamic-stat="projects"]').forEach((el) => {
+  el.dataset.target = String(projectCount);
+});
+
+document.querySelectorAll('[data-dynamic-stat="technologies"]').forEach((el) => {
+  el.dataset.target = String(techCount);
+});
+
+document.querySelectorAll('[data-dynamic-stat="experience"]').forEach((el) => {
+  el.dataset.target = String(EXP_YEARS);
+});
+
 // ===== Theme Toggle =====
 const themeToggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
@@ -337,10 +375,4 @@ if (contactForm) {
       submitBtn.textContent = "Send Message";
     }
   });
-}
-
-// ===== Dynamic Copyright Year =====
-const currentYear = document.querySelector("#current-year");
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
 }

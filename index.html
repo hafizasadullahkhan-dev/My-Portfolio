@@ -169,16 +169,16 @@
 
     <section class="stats-bar container" aria-label="Highlights">
       <div class="stat-item">
-        <span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span>
+        <span class="stat-number" data-target="4" data-dynamic-stat="projects">0</span><span class="stat-plus">+</span>
         <p>Production Projects</p>
       </div>
       <div class="stat-item">
-        <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
+        <span class="stat-number" data-target="16" data-dynamic-stat="technologies">0</span><span class="stat-plus">+</span>
         <p>Technologies Mastered</p>
       </div>
       <div class="stat-item">
-        <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
-        <p>Clean Architecture</p>
+        <span class="stat-number" data-target="1" data-dynamic-stat="experience">0</span><span class="stat-plus">+</span>
+        <p>Years Experience</p>
       </div>
       <div class="stat-item">
         <span class="stat-number" data-target="24">0</span><span class="stat-plus">/7</span>
@@ -322,9 +322,9 @@
             </p>
             <p class="project-tech">React · Vite · Node.js · Express · Google Gemini API · Docker</p>
             <div class="project-links">
-              <a href="https://smart-ai-article-summarizer.vercel.app" class="project-link primary" target="_blank" rel="noopener noreferrer">Live Demo →</a>
-              <a href="https://github.com/hafizasadullahkhan-dev/Smart-AI-Article-Summarizer" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
-              <a href="https://smart-ai-article-summarizer.hostless.app/api/health" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
+              <a href="https://ai-summarizer-app-azure.vercel.app/" class="project-link primary" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+              <a href="https://github.com/hafizasadullahkhan-dev/ai-summarizer-app" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
+              <a href="https://ai-summarizer-api.hostless.app/health" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
             </div>
           </article>
 
@@ -343,9 +343,9 @@
             </p>
             <p class="project-tech">HTML5 · CSS3 · JavaScript · Node.js · Express · MongoDB Atlas · Helmet</p>
             <div class="project-links">
-              <a href="https://sweet-crumbs-bakery.vercel.app" class="project-link primary" target="_blank" rel="noopener noreferrer">Live Demo →</a>
-              <a href="https://github.com/hafizasadullahkhan-dev/Sweet-Crumbs-Bakery" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
-              <a href="https://sweet-crumbs-bakery.hostless.app/api/health" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
+              <a href="https://sweet-crumbs-bakery-chi.vercel.app/" class="project-link primary" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+              <a href="https://github.com/hafizasadullahkhan-dev" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://sweet-crumbs-bakery.hostless.app/api/menu" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
             </div>
           </article>
 
@@ -364,7 +364,7 @@
             </p>
             <p class="project-tech">HTML5 · CSS3 · JavaScript · Vercel Serverless · Nodemailer</p>
             <div class="project-links">
-              <a href="index.html" class="project-link primary">Live Demo →</a>
+              <a href="./" class="project-link primary">Live Demo →</a>
               <a href="https://github.com/hafizasadullahkhan-dev/my-portfolio" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
               <a href="/api/health" class="project-link" target="_blank" rel="noopener noreferrer">API Health</a>
             </div>
@@ -386,7 +386,7 @@
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-date">2026 – Present</span>
+            <span class="timeline-date"><span data-exp-range>2026 – Present</span> · <span data-exp-years>1+</span> yr</span>
             <h3>Full-Stack Developer & Freelancer</h3>
             <p>Building and deploying production-ready web applications for international clients with React, Node.js, Express, and MongoDB Atlas.</p>
           </div>
@@ -469,13 +469,13 @@
   <footer class="site-footer">
     <div class="container footer-content">
       <p>
-        &copy; <span id="current-year"></span>
+        &copy; <span id="current-year" data-current-year></span>
         <strong>Hafiz Asadullah Khan</strong>. MIT License. All rights reserved.
       </p>
       <div class="footer-links">
         <a href="https://github.com/hafizasadullahkhan-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/hafiz-asadullah-khan-dev-302052455/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="index.html">Portfolio</a>
+        <a href="./">Portfolio</a>
       </div>
     </div>
   </footer>
