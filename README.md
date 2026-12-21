@@ -16,10 +16,8 @@
 ---
 
 ## 📸 Portfolio Preview
+<img width="1234" height="944" alt="Screenshot 2026-12-21 224630" src="https://github.com/user-attachments/assets/cc328bb0-e151-4d32-8130-3fb2708d7e37" />
 
-<div align="center">
-
-<img src="assets/portfolio-preview.png" alt="Hafiz Asadullah Khan — Full-Stack Web Developer Portfolio Preview" width="100%" />
 
 <br />
 
