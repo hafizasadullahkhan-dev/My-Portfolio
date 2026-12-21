@@ -15,6 +15,20 @@
 
 ---
 
+## 📸 Portfolio Preview
+
+<div align="center">
+
+<img src="assets/portfolio-preview.png" alt="Hafiz Asadullah Khan — Full-Stack Web Developer Portfolio Preview" width="100%" />
+
+<br />
+
+*Live portfolio preview — save your full-page screenshot as `assets/portfolio-preview.png` to display it here.*
+
+</div>
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -39,9 +53,9 @@
 
 ## Overview
 
-This repository contains the official production portfolio of **Hafiz Asadullah Khan**. It is engineered to serve as a fast, accessible, human-friendly, and security-hardened showcase of live full-stack web applications for international clients and recruiters.
+This repository contains the official production portfolio of **Hafiz Asadullah Khan**, Full-Stack Web Developer based in Sahiwal, Pakistan. It is engineered as a fast, accessible, human-friendly, and security-hardened showcase of live full-stack web applications for international clients and recruiters.
 
-The portfolio combines a zero-dependency static frontend with Vercel Serverless Functions to deliver real email notifications, strict HTTP security headers, dynamic yearly updates, and a print-ready resume page — all while staying completely free to host and maintain.
+The portfolio combines a zero-dependency static frontend with Vercel Serverless Functions to deliver real email notifications, strict HTTP security headers, automatic yearly updates, and a print-ready A4 resume page — completely free to host and maintain.
 
 ---
 
@@ -50,9 +64,9 @@ The portfolio combines a zero-dependency static frontend with Vercel Serverless 
 - **Modern Eye-Catchy UI/UX:** Dark/Light theme with zero-flash initialization (`theme-init.js`), glassmorphism cards, scroll progress bar, animated counters, typing effect, filterable projects, floating badges, and scroll reveal.
 - **Real Production Projects:** TaskMaster Pro (Live), Smart AI Article Summarizer, Sweet Crumbs Bakery, and this Portfolio — each with Live Demo, Source Code, and API Health links.
 - **Secure Contact API:** Vercel Serverless Function (`/api/contact`) using Resend HTTP API, Origin validation, Content-Type enforcement, 12KB payload limit, CRLF header-injection protection, XSS sanitization, honeypot + minimum fill-time anti-bot, per-IP rate limiting, and Gmail-based error logging.
-- **Strict Security Headers:** Content-Security-Policy (CSP), HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy via both `<meta>` tags and `vercel.json`.
+- **Strict Security Headers:** Content-Security-Policy (CSP), HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy via `<meta>` tags and `vercel.json`.
 - **Accessibility & SEO:** Semantic HTML5, ARIA labels, skip-to-content link, focus-visible outlines, `prefers-reduced-motion`, `<noscript>` fallback, JSON-LD Person schema, Open Graph, Twitter Cards, canonical URL, `robots.txt`, `sitemap.xml`, and PWA `site.webmanifest`.
-- **Human-Friendly Design:** Clear copy, mobile-first layout, copy-to-clipboard contact info, WhatsApp direct CTA, and a clean CSP-safe resume page (`resume.html`).
+- **Human-Friendly Design:** Clear copy, mobile-first layout, copy-to-clipboard contact info, WhatsApp direct CTA, and a CSP-safe resume page (`resume.html`).
 - **Auto-Updating Content:** Copyright year, experience duration, years badge, project count, and technology count update automatically every year without manual edits.
 
 ---
@@ -66,7 +80,7 @@ The portfolio combines a zero-dependency static frontend with Vercel Serverless 
 | **Frontend** | HTML5, CSS3 (Variables, Grid, Flexbox), Vanilla JavaScript (ES6+) |
 | **Backend / API** | Vercel Serverless Functions (Node.js ESM) |
 | **Email Delivery** | Resend HTTP API + Gmail Auto-Forwarding |
-| **Security** | CSP, HSTS, Helmet-equivalent headers, Rate Limiting, XSS Sanitization, Honeypot |
+| **Security** | CSP, HSTS, Rate Limiting, XSS Sanitization, Honeypot |
 | **Typography** | Google Fonts — Plus Jakarta Sans, JetBrains Mono |
 | **Deployment** | Vercel (Frontend + Serverless API combined) |
 
@@ -90,54 +104,55 @@ The portfolio combines a zero-dependency static frontend with Vercel Serverless 
 ~~~text
 my-portfolio/
 ├── api/
-│   ├── contact.js          # Secure serverless contact endpoint (Resend API)
-│   └── health.js           # Portfolio API health check endpoint
+│   ├── contact.js               # Secure serverless contact endpoint (Resend API)
+│   └── health.js                # Portfolio API health check endpoint
 ├── assets/
-│   ├── profile.jpg         # Profile portrait (hero + resume + manifest)
-│   ├── resume.pdf          # Exported resume PDF (optional, resume.html works directly)
-│   └── og-image.jpg        # Social share preview banner (1200x630)
+│   ├── profile.jpg              # Profile portrait (hero + resume + manifest)
+│   ├── resume.pdf               # Exported resume PDF (optional)
+│   ├── og-image.jpg             # Social share preview banner (1200x630)
+│   └── portfolio-preview.png    # Main portfolio screenshot for README
 ├── css/
-│   └── styles.css          # Full design system, dark/light themes, responsive layout
+│   └── styles.css               # Design system, dark/light themes, responsive layout
 ├── js/
-│   ├── script.js           # Theme, navigation, filters, counters, contact form, auto-year
-│   ├── theme-init.js       # Zero-flash theme initialization in <head>
-│   └── resume.js           # CSP-safe resume print and image fallback logic
-├── .env.example            # Safe environment template (committed)
-├── .gitignore              # Ignores node_modules, .env, .vercel
-├── index.html              # Main portfolio page
-├── LICENSE                 # MIT License
-├── package.json            # Project metadata and Resend dependency
-├── README.md               # Project documentation
-├── resume.html             # Print-ready A4 resume page
-├── robots.txt              # Search engine crawler rules
-├── site.webmanifest        # PWA manifest
-├── sitemap.xml             # XML sitemap
-└── vercel.json             # Clean URLs + strict security headers
+│   ├── script.js                # Theme, nav, filters, counters, form, auto-year
+│   ├── theme-init.js            # Zero-flash theme initialization in <head>
+│   └── resume.js                # CSP-safe resume print + image fallback
+├── .env.example                 # Safe environment template (committed)
+├── .gitignore                   # Ignores node_modules, .env, .vercel
+├── index.html                   # Main portfolio page
+├── LICENSE                      # MIT License
+├── package.json                 # Project metadata + Resend dependency
+├── README.md                    # Project documentation
+├── resume.html                  # Print-ready A4 resume page
+├── robots.txt                   # Search engine crawler rules
+├── site.webmanifest             # PWA manifest
+├── sitemap.xml                  # XML sitemap
+└── vercel.json                  # Clean URLs + strict security headers
 ~~~
 
 ---
 
 ## Assets Guide
 
-Exact filenames matter — the code references them directly from `assets/`.
+Exact filenames matter — both the website and this README reference them directly from `assets/`.
 
 ### 1. `assets/profile.jpg`
 
-- **Purpose:** Circular profile portrait in hero section, resume header, and PWA icon.
+- **Purpose:** Circular profile portrait in hero, resume header, and PWA icon.
 - **Recommended Size:** `800 × 800 px` (1:1 aspect ratio).
 - **Format:** JPG or WebP, ideally under 300 KB.
-- **Fallback:** The resume page automatically displays an **HAK** initials avatar if the image is missing.
+- **Fallback:** The resume page automatically shows an **HAK** initials avatar if missing.
 
 ### 2. `assets/resume.pdf`
 
 - **Purpose:** Optional downloadable PDF resume.
-- **Note:** The hero "View Resume" button now opens `resume.html` directly for CSP-safe viewing.
+- **Note:** The hero "View Resume" button opens `resume.html` directly for CSP-safe viewing.
 - **How to Export:** Open `resume.html` → click **Download PDF** → Destination: **Save as PDF** → Margins: **None** → Background graphics: **ON** → Save as `assets/resume.pdf`.
 
 ### 3. `assets/og-image.jpg`
 
 - **Purpose:** Social share preview banner (Open Graph + Twitter Card).
-- **Why It Matters:** Appears when the portfolio link is shared on LinkedIn, WhatsApp, X/Twitter, Facebook, or Discord.
+- **Why It Matters:** Appears when the link is shared on LinkedIn, WhatsApp, X/Twitter, Facebook, or Discord.
 - **Required Size:** `1200 × 630 px` (1.91:1 aspect ratio), JPG, 100–300 KB.
 - **Content Layout:**
   - Eyebrow: `PORTFOLIO`
@@ -148,13 +163,24 @@ Exact filenames matter — the code references them directly from `assets/`.
   - Circular profile photo on one side
 - **Save As:** `assets/og-image.jpg` (lowercase).
 
+### 4. `assets/portfolio-preview.png`
+
+- **Purpose:** Single full-page portfolio screenshot shown at the top of this README.
+- **How to Capture:**
+  1. Open the live portfolio in Chrome or Edge.
+  2. Open DevTools → Toggle Device Toolbar → set viewport (`1440 × 900`).
+  3. Use **Capture full size screenshot**.
+- **Format:** PNG or WebP, ideally under 1 MB.
+- **Save As:** `assets/portfolio-preview.png` (exact lowercase filename).
+
 ### Assets Checklist
 
 - [ ] `assets/profile.jpg` added
 - [ ] `assets/resume.pdf` generated and added (optional)
 - [ ] `assets/og-image.jpg` created and added
+- [ ] `assets/portfolio-preview.png` screenshot added
 - [ ] Filenames are exact and lowercase
-- [ ] Images optimized (under 300 KB recommended)
+- [ ] Images optimized (under 300 KB–1 MB recommended)
 
 ---
 
@@ -181,8 +207,8 @@ ALLOWED_ORIGIN=https://my-portfolio-delta-lake-98.vercel.app
 | Variable | Required | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `RESEND_API_KEY` | Yes | Secret | API key generated from Resend Dashboard. |
-| `MAIL_FROM` | Yes | Config | Verified sender address (testing: `onboarding@resend.dev`; production: verified custom domain). |
-| `MAIL_TO` | Yes | Config | Inbox receiving contact submissions. Must match the Resend account email while using the testing sender. |
+| `MAIL_FROM` | Yes | Config | Verified sender (`onboarding@resend.dev` for testing; verified domain for production). |
+| `MAIL_TO` | Yes | Config | Inbox receiving submissions. Must match the Resend account email while using the testing sender. |
 | `ALLOWED_ORIGIN` | Yes | Config | Live production domain allowed to call `/api/contact` (e.g. `https://my-portfolio-delta-lake-98.vercel.app`). |
 
 ### `.env.example` (Committed Template)
@@ -307,7 +333,7 @@ The portfolio stays current automatically without requiring code changes every y
 
 - **Copyright Year:** Footer year updates automatically via JavaScript (`new Date().getFullYear()`).
 - **Experience Duration:** Experience range (`2026 – Present`) and years count (`1+ yr`, `2+ yr`, etc.) calculate dynamically based on the start year.
-- **Production Projects Counter:** Hero/stats project count reads the actual number of `.project-card` elements.
+- **Production Projects Counter:** Stats project count reads the actual number of `.project-card` elements.
 - **Technologies Counter:** Stats technology count reads the unique `.tech-tags` items rendered in the Skills section.
 - **Resume Sync:** `resume.html` uses the same dynamic experience logic via `js/resume.js`.
 
