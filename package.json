@@ -1,7 +1,10 @@
 {
   "name": "my-portfolio",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
+  "description": "Production-ready, high-security portfolio for Hafiz Asadullah Khan",
+  "author": "Hafiz Asadullah Khan",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "resend": "^4.0.0"

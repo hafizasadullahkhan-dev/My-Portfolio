@@ -51,6 +51,19 @@ function isAllowedOrigin(req) {
   }
 }
 
+async function sendLogMail(resend, to, subject, text) {
+  try {
+    await resend.emails.send({
+      from: process.env.MAIL_FROM || "Portfolio API <onboarding@resend.dev>",
+      to: [to],
+      subject,
+      text
+    });
+  } catch {
+    // Ignore log mail failure
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -95,16 +108,16 @@ export default async function handler(req, res) {
   if (subject.length < 3 || subject.length > 120) return res.status(400).json({ message: "Invalid subject." });
   if (message.length < 10 || message.length > 2000) return res.status(400).json({ message: "Invalid message length." });
 
-  if (!process.env.RESEND_API_KEY) {
-    console.error("Contact API missing RESEND_API_KEY");
+  if (!process.env.RESEND_API_KEY || !process.env.MAIL_TO) {
+    console.error("Contact API missing RESEND_API_KEY or MAIL_TO");
     return res.status(500).json({ message: "Email service is not configured." });
   }
 
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const fromAddress = process.env.MAIL_FROM || "Portfolio Contact <onboarding@resend.dev>";
-    const toAddress = process.env.MAIL_TO || process.env.SMTP_USER;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const fromAddress = process.env.MAIL_FROM || "Portfolio Contact <onboarding@resend.dev>";
+  const toAddress = process.env.MAIL_TO;
 
+  try {
     const { error } = await resend.emails.send({
       from: fromAddress,
       to: [toAddress],
@@ -114,13 +127,23 @@ export default async function handler(req, res) {
     });
 
     if (error) {
-      console.error("Contact API Resend error:", error);
+      await sendLogMail(
+        resend,
+        toAddress,
+        `[Portfolio API Error] Resend rejected`,
+        `Time: ${new Date().toISOString()}\nIP: ${ip}\nError: ${JSON.stringify(error)}\nFrom: ${name} <${email}>\nSubject: ${subject}`
+      );
       return res.status(500).json({ message: "Failed to send message. Please try again." });
     }
 
     return res.status(200).json({ message: "Message sent successfully!" });
   } catch (error) {
-    console.error("Contact API error:", error?.message || error);
+    await sendLogMail(
+      resend,
+      toAddress,
+      `[Portfolio API Error] Exception`,
+      `Time: ${new Date().toISOString()}\nIP: ${ip}\nMessage: ${error?.message || String(error)}`
+    );
     return res.status(500).json({ message: "Failed to send message. Please try again." });
   }
 }
