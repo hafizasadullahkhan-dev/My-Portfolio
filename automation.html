@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture and AI customer support." />
+  <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
+  <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/automation.css" />
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="brand">Hafiz Asadullah Khan</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="automation.html" aria-current="page">AI Automation</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container automation-page">
+    <section class="auto-hero">
+      <span class="auto-badge">AI Automation Showcase</span>
+      <h1>Secure n8n Workflows Built for Real Business Workflows</h1>
+      <p class="auto-lead">
+        Production-ready automation demos built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — designed with validation, error handling, and credential isolation.
+      </p>
+      <div class="auto-stats">
+        <div class="auto-stat"><strong>2</strong><span>Live Workflows</span></div>
+        <div class="auto-stat"><strong>100%</strong><span>Free-Tier Stack</span></div>
+        <div class="auto-stat"><strong>0</strong><span>Secrets in Repo</span></div>
+      </div>
+    </section>
+
+    <section class="auto-section">
+      <h2>Workflow 01 — SMB Lead Capture</h2>
+      <p>
+        Multi-step lead intake form that validates submissions, stores records in MongoDB Atlas, and sends instant Gmail notifications.
+      </p>
+      <div class="flow-grid" aria-label="Workflow 1 architecture">
+        <div class="flow-node">Form Trigger<br /><small>Client Intake</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">MongoDB Atlas<br /><small>leads collection</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Gmail SMTP<br /><small>Instant Alert</small></div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-01-canvas.png" alt="n8n canvas showing Form Trigger, MongoDB insert, and Gmail SMTP nodes connected" data-lightbox="Workflow 01 — Canvas" loading="lazy" />
+          <figcaption>Workflow Canvas</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-01-form.png" alt="Client-facing automation consultation form with four validated fields" data-lightbox="Workflow 01 — Form UI" loading="lazy" />
+          <figcaption>Client Form UI</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-01-mongodb.png" alt="MongoDB Atlas leads collection showing saved lead document" data-lightbox="Workflow 01 — MongoDB Lead" loading="lazy" />
+          <figcaption>MongoDB Saved Lead</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-01-email.png" alt="Gmail inbox showing new lead notification email from n8n workflow" data-lightbox="Workflow 01 — Gmail Alert" loading="lazy" />
+          <figcaption>Gmail Notification</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="auto-section">
+      <h2>Workflow 02 — AI Support Bot &amp; Appointment Booking</h2>
+      <p>
+        Gemini-powered support assistant with conversation memory and a tool-calling sub-workflow that saves qualified appointments into MongoDB.
+      </p>
+      <div class="flow-grid" aria-label="Workflow 2 architecture">
+        <div class="flow-node">Chat Trigger<br /><small>Website Chat</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">AI Agent + Memory<br /><small>Gemini Model</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Sub-Workflow Tool<br /><small>Save Appointment</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">MongoDB Atlas<br /><small>appointments collection</small></div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-02-canvas.png" alt="n8n canvas showing AI Agent connected to Gemini, Simple Memory, and Call n8n Workflow Tool" data-lightbox="Workflow 02 — Bot Canvas" loading="lazy" />
+          <figcaption>AI Agent Canvas</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-02-chat.png" alt="Chat window showing AI support assistant collecting booking details and confirming appointment" data-lightbox="Workflow 02 — Chat Proof" loading="lazy" />
+          <figcaption>Live Chat Booking Proof</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-02-mongodb.png" alt="MongoDB Atlas appointments collection showing saved appointment document" data-lightbox="Workflow 02 — Appointment Saved" loading="lazy" />
+          <figcaption>Appointments Saved in MongoDB</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="auto-section auto-cta">
+      <h2>Need an AI Automation for Your Business?</h2>
+      <p>Lead capture, customer support bots, CRM sync, and WhatsApp workflows — built securely and documented clearly.</p>
+      <a class="btn-primary" href="index.html#contact">Start a Conversation</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="auto-year">2026</span> Hafiz Asadullah Khan. Built with security-first engineering.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h3 id="lightbox-title">Preview</h3>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="js/automation.js"></script>
+</body>
+</html>
