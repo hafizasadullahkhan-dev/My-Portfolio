@@ -1,391 +1,275 @@
-<div align="center">
+# Hafiz Asadullah Khan — Portfolio & AI Automation Showcase
 
-# Hafiz Asadullah Khan — Personal Portfolio
+[![Live Site](https://img.shields.io/badge/Live-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://my-portfolio-delta-lake-98.vercel.app)
+[![AI Automation](https://img.shields.io/badge/AI%20Automation-Showcase-38bdf8?style=for-the-badge&logo=n8n&logoColor=white)](https://my-portfolio-delta-lake-98.vercel.app/automation)
+[![Resume](https://img.shields.io/badge/Resume-Print--Ready-10b981?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://my-portfolio-delta-lake-98.vercel.app/resume)
+[![License](https://img.shields.io/badge/License-MIT-0369a1?style=for-the-badge)](LICENSE)
 
-### Full-Stack Web Developer · Security-First Architect · MERN & AI Integrations
-
-**Production-ready, high-security personal portfolio built with semantic HTML5, modern CSS3, Vanilla JavaScript (ES6+), and Vercel Serverless Functions.**
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://my-portfolio-delta-lake-98.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-hafizasadullahkhan--dev-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafizasadullahkhan-dev)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hafiz-asadullah-khan-dev-302052455/)
-[![License](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
-
-</div>
-
----
-
-## 📸 Portfolio Preview
-<img width="1234" height="944" alt="Screenshot 2026-12-21 224630" src="https://github.com/user-attachments/assets/cc328bb0-e151-4d32-8130-3fb2708d7e37" />
-
-
-<br />
-
-*Live portfolio preview — save your full-page screenshot as `assets/portfolio-preview.png` to display it here.*
-
-</div>
+A security-first personal portfolio and AI automation showcase built with pure HTML5, CSS3, and Vanilla JavaScript — no build step, no framework, deployed on Vercel. Includes a print-ready resume, a serverless contact API, and a dedicated AI Automation showcase documenting two live n8n workflows powered by Form Trigger, Chat Trigger, Google Gemini, MongoDB Atlas, Sub-workflows, and Gmail SMTP.
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Live Highlights](#live-highlights)
+- [Preview](#preview)
+- [Highlights](#highlights)
 - [Tech Stack](#tech-stack)
-- [Production Projects](#production-projects)
-- [Project Structure](#project-structure)
+- [Live Projects](#live-projects)
+- [AI Automation Showcase](#ai-automation-showcase)
+  - [Workflow 01 — SMB Lead Capture (Form Trigger)](#workflow-01--smb-lead-capture-form-trigger)
+  - [Workflow 02 — AI Support Bot & Appointment Booking (Chat Trigger)](#workflow-02--ai-support-bot--appointment-booking-chat-trigger)
+- [Local n8n Setup](#local-n8n-setup)
+- [Repository Structure](#repository-structure)
 - [Assets Guide](#assets-guide)
 - [Environment Variables](#environment-variables)
-- [Email Delivery & Gmail Forwarding](#email-delivery--gmail-forwarding)
-- [Local Development](#local-development)
-- [Deploy to Vercel](#deploy-to-vercel)
-- [Security Architecture](#security-architecture)
+- [Gmail Forwarding Setup](#gmail-forwarding-setup)
+- [Security](#security)
 - [Auto-Updating Features](#auto-updating-features)
-- [Contact Form Behavior](#contact-form-behavior)
-- [Customization Guide](#customization-guide)
-- [Browser Support](#browser-support)
-- [Author](#author)
 - [License](#license)
 
 ---
 
-## Overview
+## Preview
 
-This repository contains the official production portfolio of **Hafiz Asadullah Khan**, Full-Stack Web Developer based in Sahiwal, Pakistan. It is engineered as a fast, accessible, human-friendly, and security-hardened showcase of live full-stack web applications for international clients and recruiters.
-
-The portfolio combines a zero-dependency static frontend with Vercel Serverless Functions to deliver real email notifications, strict HTTP security headers, automatic yearly updates, and a print-ready A4 resume page — completely free to host and maintain.
+![Portfolio Preview](assets/portfolio-preview.png)
 
 ---
 
-## Live Highlights
+## Highlights
 
-- **Modern Eye-Catchy UI/UX:** Dark/Light theme with zero-flash initialization (`theme-init.js`), glassmorphism cards, scroll progress bar, animated counters, typing effect, filterable projects, floating badges, and scroll reveal.
-- **Real Production Projects:** TaskMaster Pro (Live), Smart AI Article Summarizer, Sweet Crumbs Bakery, and this Portfolio — each with Live Demo, Source Code, and API Health links.
-- **Secure Contact API:** Vercel Serverless Function (`/api/contact`) using Resend HTTP API, Origin validation, Content-Type enforcement, 12KB payload limit, CRLF header-injection protection, XSS sanitization, honeypot + minimum fill-time anti-bot, per-IP rate limiting, and Gmail-based error logging.
-- **Strict Security Headers:** Content-Security-Policy (CSP), HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy via `<meta>` tags and `vercel.json`.
-- **Accessibility & SEO:** Semantic HTML5, ARIA labels, skip-to-content link, focus-visible outlines, `prefers-reduced-motion`, `<noscript>` fallback, JSON-LD Person schema, Open Graph, Twitter Cards, canonical URL, `robots.txt`, `sitemap.xml`, and PWA `site.webmanifest`.
-- **Human-Friendly Design:** Clear copy, mobile-first layout, copy-to-clipboard contact info, WhatsApp direct CTA, and a CSP-safe resume page (`resume.html`).
-- **Auto-Updating Content:** Copyright year, experience duration, years badge, project count, and technology count update automatically every year without manual edits.
+- **Zero build step** — pure HTML/CSS/JS, deployed directly to Vercel
+- **Strict security headers** — CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- **Serverless contact API** — Resend HTTP API with origin check, honeypot, min fill time, rate limiting, XSS + CRLF stripping
+- **Dark / Light theme** — zero flash on load via `js/theme-init.js`
+- **Print-ready resume** — A4 layout, CSP-safe (external JS only, no inline handlers)
+- **AI Automation Showcase** — dedicated `automation.html` documenting both n8n Form Trigger and Chat Trigger workflows
+- **Auto-updating metadata** — copyright year, experience range, project count, tech count
+- **Lightbox gallery** — click-to-zoom workflow proof screenshots
+- **Accessibility-first** — skip link, ARIA labels, focus states, reduced motion support
 
 ---
 
 ## Tech Stack
 
-<div align="center">
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | HTML5, CSS3 (Variables, Grid, Flexbox), Vanilla JavaScript (ES6+) |
-| **Backend / API** | Vercel Serverless Functions (Node.js ESM) |
-| **Email Delivery** | Resend HTTP API + Gmail Auto-Forwarding |
-| **Security** | CSP, HSTS, Rate Limiting, XSS Sanitization, Honeypot |
-| **Typography** | Google Fonts — Plus Jakarta Sans, JetBrains Mono |
-| **Deployment** | Vercel (Frontend + Serverless API combined) |
-
-</div>
+| Category | Technologies |
+|---|---|
+| **Frontend** | HTML5, CSS3 (CSS variables, Grid, Flexbox), Vanilla JavaScript (ES6+) |
+| **Backend (Serverless)** | Vercel Serverless Functions, Resend HTTP API |
+| **AI Automation (Local / Self-Hosted)** | n8n 1.123.111, Form Trigger, Chat Trigger, AI Agent, Google Gemini Chat Model, Simple Memory, Call n8n Workflow Tool, Execute Sub-workflow Trigger, MongoDB Atlas, Gmail SMTP |
+| **Runtime for n8n** | Node.js v22.24.0 LTS, npm global install (`n8n@1.123.111`) |
+| **Deployment** | Vercel (Hobby, auto-deploy on push) |
+| **Security** | CSP, HSTS, X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy, Permissions-Policy, honeypot, rate limiting, XSS stripping, CRLF stripping |
+| **Fonts** | Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
 
 ---
 
-## Production Projects
+## Live Projects
 
-| Project | Live Demo | Source Code | API Health |
-| :--- | :--- | :--- | :--- |
-| **TaskMaster Pro** | [Live App](https://taskmaster-pro-brown.vercel.app) | [GitHub](https://github.com/hafizasadullahkhan-dev/TaskMaster-Pro) | [Health Check](https://taskmaster-pro.hostless.app/api/health) |
-| **Smart AI Article Summarizer** | [Live App](https://ai-summarizer-app-azure.vercel.app/) | [GitHub](https://github.com/hafizasadullahkhan-dev/ai-summarizer-app) | [Health Check](https://ai-summarizer-api.hostless.app/health) |
-| **Sweet Crumbs Bakery** | [Live App](https://sweet-crumbs-bakery-chi.vercel.app/) | [GitHub](https://github.com/hafizasadullahkhan-dev/sweet-crumbs-bakery) | [Menu API](https://sweet-crumbs-bakery.hostless.app/api/menu) |
-| **Personal Portfolio** | [Live Site](https://my-portfolio-delta-lake-98.vercel.app) | [GitHub](https://github.com/hafizasadullahkhan-dev/my-portfolio) | [API Health](/api/health) |
+| Project | Live | Source | Stack |
+|---|---|---|---|
+| **TaskMaster Pro** | [taskmaster-pro-brown.vercel.app](https://taskmaster-pro-brown.vercel.app) | [GitHub](https://github.com/hafizasadullahkhan-dev/TaskMaster-Pro) | React 18, Vite 5, Tailwind v4, Node 20, Express, MongoDB Atlas, JWT, Docker |
+| **Smart AI Article Summarizer** | [ai-summarizer-app-azure.vercel.app](https://ai-summarizer-app-azure.vercel.app/) | [GitHub](https://github.com/hafizasadullahkhan-dev/ai-summarizer-app) | React, Vite, Node.js, Express, Google Gemini API, Docker |
+| **Sweet Crumbs Bakery** | [sweet-crumbs-bakery-chi.vercel.app](https://sweet-crumbs-bakery-chi.vercel.app/) | [GitHub](https://github.com/hafizasadullahkhan-dev/sweet-crumbs-bakery) | HTML5, CSS3, JavaScript, Node.js, Express, MongoDB Atlas, Helmet |
+| **Personal Portfolio (this repo)** | [my-portfolio-delta-lake-98.vercel.app](https://my-portfolio-delta-lake-98.vercel.app) | — | HTML5, CSS3, Vanilla JS, Vercel Serverless, Resend API |
+| **AI Automation Showcase** | [/automation](https://my-portfolio-delta-lake-98.vercel.app/automation) | — | n8n, Form Trigger, Chat Trigger, Gemini API, MongoDB Atlas, Gmail SMTP |
 
 ---
 
-## Project Structure
+## AI Automation Showcase
 
-~~~text
+Two live n8n workflows documented on the `/automation` page with full proof screenshots.
+
+### Workflow 01 — SMB Lead Capture (Form Trigger)
+
+Architecture: Form Trigger (On form submission) -> MongoDB Atlas (Insert Document) -> Gmail SMTP (Send an Email)
+
+- **Trigger node:** `On form submission` (n8n Form Trigger v2.3)
+- **Form Title:** `Free Automation Consultation`
+- **Form Description:** `Tell us what manual task is eating your time — we'll map an AI/n8n automation for you.`
+- **Form Fields:**
+  - `Full Name` — Text — Required
+  - `Work Email` — Email — Required
+  - `Business Type` — Dropdown (`Clinic`, `Salon`, `Agency`, `E-commerce`, `Coaching`, `Other`) — Required
+  - `What do you want to automate?` — Textarea — Required
+- **Step 2 — MongoDB Atlas:** Resource `Document`, Operation `Insert`, Database `automation_demos`, Collection `leads`, Fields: `Full Name, Work Email, Business Type, What do you want to automate?`
+- **Step 3 — Gmail SMTP:** From `hafizasadullahkhan1122@gmail.com`, To `hafizasadullahkhan.dev@gmail.com`, Subject `New Lead: {{ $json["Full Name"] }} - {{ $json["Business Type"] }}`, Email Format `Text`
+- **Email Body:** Includes Name, Email, Business Type, Automation Goal, and confirmation `Saved to MongoDB Collection: leads`
+- **Credentials:** MongoDB Atlas connection string (SRV/standard), Gmail 16-character App Password via SMTP (`smtp.gmail.com`, Port `465`, SSL/TLS ON)
+
+**Proof assets:** `assets/automation/workflow-01-canvas.png`, `workflow-01-form.png`, `workflow-01-mongodb.png`, `workflow-01-email.png`
+
+---
+
+### Workflow 02 — AI Support Bot & Appointment Booking (Chat Trigger)
+
+Architecture: Chat Trigger -> AI Agent (Google Gemini + Simple Memory + Tool: save_appointment) -> Execute Sub-workflow -> MongoDB Atlas (appointments)
+
+- **Trigger node:** `When chat message received` (Chat Trigger)
+- **AI Node:** `AI Agent` (Tools Agent)
+  - **Source for Prompt (User Message):** `Connected Chat Trigger Node`
+  - **Prompt (User Message):** `{{ $json.chatInput }}`
+  - **Chat Model:** `Google Gemini Chat Model` (`models/gemini-3.5-flash-lite`, credential `Google Gemini(PaLM) Api account`)
+  - **Memory:** `Simple Memory` (Session ID from Connected Chat Trigger Node, Context Window Length `10`)
+  - **Tool:** `Call n8n Workflow Tool` named `save_appointment`
+    - Tool Description: Saves a customer appointment to the database only after collecting full name, phone number, and requested service
+    - Workflow: `Sub - Save Appointment`
+    - Inputs mapped using `$fromAI()` expressions in Expression mode:
+      - `fullName`: `{{ $fromAI('fullName', 'Customer full name', 'string') }}`
+      - `phone`: `{{ $fromAI('phone', 'Customer phone number', 'string') }}`
+      - `service`: `{{ $fromAI('service', 'Requested dental service', 'string') }}`
+  - **System Message (Options -> System Message):** "Sara" AI support assistant for BrightSmile Dental Clinic; answers only from clinic info (Services: Teeth Whitening, Braces, Root Canal, Dental Checkup; Timings: Mon–Sat 10:00 AM–8:00 PM; Location: Main Boulevard, Sahiwal; Checkup Fee: PKR 1,500; collect Name & Phone for booking; never invent prices/services)
+- **Sub-Workflow (`Sub - Save Appointment`):**
+  - **Trigger node:** `When Executed by Another Workflow` (Execute Sub-workflow Trigger)
+  - **Input data mode:** `Define using fields below`
+  - **Workflow Input Schema:** `fullName` (String), `phone` (String), `service` (String) — no default `$fromAI` values on trigger
+  - **Action node:** MongoDB Atlas `Insert Document`, Database `automation_demos`, Collection `appointments`, Fields: `fullName, phone, service`
+
+**Proof assets:** `assets/automation/workflow-02-canvas.png`, `workflow-02-chat.png`, `workflow-02-mongodb.png`
+
+**Verified Test Data:**
+- Chat input: booking request for `Ahmad` with phone `03001234567` for a `Dental Checkup`
+- Saved MongoDB document: `fullName: "Ahmad"`, `phone: "03001234567"`, `service: "Dental Checkup"`
+
+**Local Workflow JSON Backups (outside repo):**
+- `ai-automation-demos/workflow-01-lead-capture/workflow.json`
+- `ai-automation-demos/workflow-02-ai-support-bot/main-bot-workflow.json`
+- `ai-automation-demos/workflow-02-ai-support-bot/sub-save-appointment.json`
+
+---
+
+## Local n8n Setup
+
+- **Node.js requirement:** v22.24.0 LTS (n8n supports 20.19–24.x; Node 26 is not supported)
+- **Install command:** `npm install -g n8n@1.123.111`
+- **Run command:** `n8n`
+- **Editor URL:** `http://localhost:5678`
+- **Data directory:** `C:\Users\hafiz\.n8n`
+- **Credentials:** MongoDB Atlas, Google Gemini (PaLM) API, Gmail SMTP App Password — stored locally in n8n, never committed
+
+---
+
+## Repository Structure
+
 my-portfolio/
+├── index.html
+├── automation.html
+├── resume.html
 ├── api/
-│   ├── contact.js               # Secure serverless contact endpoint (Resend API)
-│   └── health.js                # Portfolio API health check endpoint
-├── assets/
-│   ├── profile.jpg              # Profile portrait (hero + resume + manifest)
-│   ├── resume.pdf               # Exported resume PDF (optional)
-│   ├── og-image.jpg             # Social share preview banner (1200x630)
-│   └── portfolio-preview.png    # Main portfolio screenshot for README
+│   ├── contact.js
+│   └── health.js
 ├── css/
-│   └── styles.css               # Design system, dark/light themes, responsive layout
+│   ├── styles.css
+│   └── automation.css
 ├── js/
-│   ├── script.js                # Theme, nav, filters, counters, form, auto-year
-│   ├── theme-init.js            # Zero-flash theme initialization in <head>
-│   └── resume.js                # CSP-safe resume print + image fallback
-├── .env.example                 # Safe environment template (committed)
-├── .gitignore                   # Ignores node_modules, .env, .vercel
-├── index.html                   # Main portfolio page
-├── LICENSE                      # MIT License
-├── package.json                 # Project metadata + Resend dependency
-├── README.md                    # Project documentation
-├── resume.html                  # Print-ready A4 resume page
-├── robots.txt                   # Search engine crawler rules
-├── site.webmanifest             # PWA manifest
-├── sitemap.xml                  # XML sitemap
-└── vercel.json                  # Clean URLs + strict security headers
-~~~
+│   ├── script.js
+│   ├── theme-init.js
+│   ├── resume.js
+│   └── automation.js
+├── assets/
+│   ├── profile.jpg
+│   ├── resume.pdf
+│   ├── og-image.jpg
+│   ├── portfolio-preview.png
+│   └── automation/
+│       ├── workflow-01-canvas.png
+│       ├── workflow-01-form.png
+│       ├── workflow-01-mongodb.png
+│       ├── workflow-01-email.png
+│       ├── workflow-02-canvas.png
+│       ├── workflow-02-chat.png
+│       └── workflow-02-mongodb.png
+├── vercel.json
+├── package.json
+├── .env.example
+├── .gitignore
+├── robots.txt
+├── sitemap.xml
+├── site.webmanifest
+├── LICENSE
+└── README.md
 
 ---
 
 ## Assets Guide
 
-Exact filenames matter — both the website and this README reference them directly from `assets/`.
+| File | Purpose | Required |
+|---|---|---|
+| `assets/profile.jpg` | Hero portrait, resume photo, favicon fallback | Yes |
+| `assets/og-image.jpg` | Open Graph / Twitter card preview (1200x630) | Recommended |
+| `assets/portfolio-preview.png` | README preview screenshot | Recommended |
+| `assets/resume.pdf` | Downloadable resume (optional — `/resume` page is print-ready) | Optional |
+| `assets/automation/*.png` | n8n workflow proof screenshots (7 files) | Yes (for `/automation`) |
 
-### 1. `assets/profile.jpg`
-
-- **Purpose:** Circular profile portrait in hero, resume header, and PWA icon.
-- **Recommended Size:** `800 × 800 px` (1:1 aspect ratio).
-- **Format:** JPG or WebP, ideally under 300 KB.
-- **Fallback:** The resume page automatically shows an **HAK** initials avatar if missing.
-
-### 2. `assets/resume.pdf`
-
-- **Purpose:** Optional downloadable PDF resume.
-- **Note:** The hero "View Resume" button opens `resume.html` directly for CSP-safe viewing.
-- **How to Export:** Open `resume.html` → click **Download PDF** → Destination: **Save as PDF** → Margins: **None** → Background graphics: **ON** → Save as `assets/resume.pdf`.
-
-### 3. `assets/og-image.jpg`
-
-- **Purpose:** Social share preview banner (Open Graph + Twitter Card).
-- **Why It Matters:** Appears when the link is shared on LinkedIn, WhatsApp, X/Twitter, Facebook, or Discord.
-- **Required Size:** `1200 × 630 px` (1.91:1 aspect ratio), JPG, 100–300 KB.
-- **Content Layout:**
-  - Eyebrow: `PORTFOLIO`
-  - Title: `Hafiz Asadullah Khan`
-  - Subtitle: `Full-Stack Web Developer`
-  - Stack Line: `React · Node.js · Express · MongoDB`
-  - URL: `hafizasadullahkhan.dev`
-  - Circular profile photo on one side
-- **Save As:** `assets/og-image.jpg` (lowercase).
-
-### 4. `assets/portfolio-preview.png`
-
-- **Purpose:** Single full-page portfolio screenshot shown at the top of this README.
-- **How to Capture:**
-  1. Open the live portfolio in Chrome or Edge.
-  2. Open DevTools → Toggle Device Toolbar → set viewport (`1440 × 900`).
-  3. Use **Capture full size screenshot**.
-- **Format:** PNG or WebP, ideally under 1 MB.
-- **Save As:** `assets/portfolio-preview.png` (exact lowercase filename).
-
-### Assets Checklist
-
-- [ ] `assets/profile.jpg` added
-- [ ] `assets/resume.pdf` generated and added (optional)
-- [ ] `assets/og-image.jpg` created and added
-- [ ] `assets/portfolio-preview.png` screenshot added
-- [ ] Filenames are exact and lowercase
-- [ ] Images optimized (under 300 KB–1 MB recommended)
+**Screenshot guidelines:**
+- No API keys, tokens, or credentials visible
+- Crop tightly around the relevant area
+- Keep file names exactly as listed in Repository Structure
 
 ---
 
 ## Environment Variables
 
-The contact form uses the **Resend HTTP API** for reliable email delivery from Vercel without SMTP port or IP-block issues.
+Configure these in **Vercel -> Project Settings -> Environment Variables** (Production scope), then redeploy.
 
-Configure variables in two places:
+| Variable | Example | Notes |
+|---|---|---|
+| `RESEND_API_KEY` | `re_xxxxxxxxxxxx` | Secret — never commit |
+| `MAIL_FROM` | `Portfolio Contact <onboarding@resend.dev>` | Resend testing sender |
+| `MAIL_TO` | `hafizasadullahkhan1122@gmail.com` | Must match Resend account email (testing mode) |
+| `ALLOWED_ORIGIN` | `https://my-portfolio-delta-lake-98.vercel.app` | Origin lock for `/api/contact` |
 
-1. **Local Development:** `.env` or `.env.local` in project root (never committed to Git).
-2. **Production:** Vercel Dashboard → Project Settings → Environment Variables.
+**Note:** Vercel env var changes require a redeploy to take effect.
 
-### Required Variables
-
-~~~env
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
-MAIL_FROM=Portfolio Contact <onboarding@resend.dev>
-MAIL_TO=hafizasadullahkhan1122@gmail.com
-ALLOWED_ORIGIN=https://my-portfolio-delta-lake-98.vercel.app
-~~~
-
-### Variable Reference
-
-| Variable | Required | Type | Description |
-| :--- | :--- | :--- | :--- |
-| `RESEND_API_KEY` | Yes | Secret | API key generated from Resend Dashboard. |
-| `MAIL_FROM` | Yes | Config | Verified sender (`onboarding@resend.dev` for testing; verified domain for production). |
-| `MAIL_TO` | Yes | Config | Inbox receiving submissions. Must match the Resend account email while using the testing sender. |
-| `ALLOWED_ORIGIN` | Yes | Config | Live production domain allowed to call `/api/contact` (e.g. `https://my-portfolio-delta-lake-98.vercel.app`). |
-
-### `.env.example` (Committed Template)
-
-~~~env
-RESEND_API_KEY=re_your_resend_api_key_here
-MAIL_FROM=Portfolio Contact <onboarding@resend.dev>
-MAIL_TO=hafizasadullahkhan1122@gmail.com
-ALLOWED_ORIGIN=https://my-portfolio-delta-lake-98.vercel.app
-~~~
-
-### Vercel Production Setup
-
-**CLI (Project Root):**
-
-~~~bash
-vercel env add RESEND_API_KEY production
-vercel env add MAIL_FROM production
-vercel env add MAIL_TO production
-vercel env add ALLOWED_ORIGIN production
-~~~
-
-**Dashboard:**
-
-1. Open Vercel Project → **Settings** → **Environment Variables**.
-2. Add all 4 keys for **Production**.
-3. Click **Save** and **Redeploy** (`npx vercel --prod`).
-
-> **Important:** Environment variable changes only apply to new deployments. Always redeploy after editing variables.
+**n8n local credentials (never commit):**
+- MongoDB Atlas URI (Database: `automation_demos`, Collections: `leads`, `appointments`)
+- Google Gemini API Key
+- Gmail SMTP User + 16-character App Password (`smtp.gmail.com`, Port `465`, SSL/TLS On)
 
 ---
 
-## Email Delivery & Gmail Forwarding
+## Gmail Forwarding Setup
 
-Because Resend's free testing sender (`onboarding@resend.dev`) can only deliver to the email address registered with the Resend account, this project uses a **100% free Gmail Auto-Forwarding workflow** so messages reach the primary business inbox (`hafizasadullahkhan.dev@gmail.com`) without needing a custom domain.
+Contact flow: Visitor -> `/api/contact` -> Resend -> Gmail (`MAIL_TO`) -> Gmail filter -> auto-forward -> main inbox
 
-### How It Works
+1. In Gmail for the `MAIL_TO` account (`hafizasadullahkhan1122@gmail.com`), create a filter:
+   - **Subject contains:** `[Portfolio]`
+   - **Action:** Forward to `hafizasadullahkhan.dev@gmail.com`
+2. Confirm the forwarding address via the verification email Gmail sends.
+3. Reply-to works automatically — `replyTo` is set to the visitor's email.
 
-~~~text
-Visitor submits contact form
-        ↓
-POST /api/contact (Vercel Serverless)
-        ↓
-Resend HTTP API sends email to Resend account inbox (hafizasadullahkhan1122@gmail.com)
-        ↓
-Gmail Filter matches Subject: [Portfolio]
-        ↓
-Gmail Auto-Forwards to primary inbox (hafizasadullahkhan.dev@gmail.com)
-        ↓
-Reply directly from primary inbox → goes straight to visitor's email via replyTo
-~~~
-
-### Gmail Forwarding Setup (One-Time)
-
-1. Log in to the Resend account Gmail (`hafizasadullahkhan1122@gmail.com`).
-2. Go to **Settings** → **See all settings** → **Forwarding and POP/IMAP**.
-3. Click **Add a forwarding address** → enter `hafizasadullahkhan.dev@gmail.com` → **Next/Proceed**.
-4. Open `hafizasadullahkhan.dev@gmail.com` → click the Gmail verification link.
-5. Back in `hafizasadullahkhan1122@gmail.com` → **Filters and Blocked Addresses** → **Create a new filter**.
-6. Set **Subject** to `[Portfolio]` → **Create filter**.
-7. Check **Forward it to:** → select `hafizasadullahkhan.dev@gmail.com` → **Create filter**.
-
-> **Testing Tip:** Do not submit the form using `1122@gmail.com` as the visitor email — Gmail does not forward messages sent from and to the same account. Test with a different email address.
-
-### Error Logging to Gmail
-
-If Resend rejects a message or an exception occurs, `/api/contact` automatically sends a `[Portfolio API Error]` notification to `MAIL_TO`. This replaces Vercel's 1-hour ephemeral runtime logs and ensures permanent error visibility inside Gmail.
+**Known limitation:** Gmail does not forward when sender and receiver are the same address. Test with a different email.
 
 ---
 
-## Local Development
+## Security
 
-Install dependencies and run Vercel Dev (supports `/api/contact` and `/api/health` locally):
-
-~~~bash
-npm install
-npx vercel dev
-~~~
-
-Open `http://localhost:3000` to test the UI and contact form end to end.
-
-For static-only preview without serverless functions:
-
-~~~bash
-npx serve .
-~~~
-
----
-
-## Deploy to Vercel
-
-~~~bash
-npm install -g vercel
-vercel
-vercel --prod
-~~~
-
-Ensure all 4 environment variables are added in Vercel before running `vercel --prod`, and redeploy after any environment variable change.
-
-> **Project Name Rule:** Vercel project names must be lowercase and can only include letters, digits, `.`, `_`, and `-`. Keep the folder/package name as `my-portfolio` (not `My-Portfolio`).
-
----
-
-## Security Architecture
-
-- **Method & Origin Validation:** `/api/contact` accepts only `POST`, validates `Origin` against `ALLOWED_ORIGIN` or the request host, and requires `Content-Type: application/json`.
-- **Payload Protection:** Rejects payloads larger than 12 KB with `413`, strips HTML tags and `<>`, and removes CRLF from single-line fields to prevent header injection.
-- **Anti-Bot Protection:** Hidden honeypot field (`website`) plus minimum fill-time check (`1500ms`) silently drops automated spam.
-- **Rate Limiting:** 5 requests per 15 minutes per IP (in-memory per serverless instance). For multi-region scale, swap with Upstash Redis or Vercel KV.
-- **Email Hardening:** Uses `replyTo` for visitor email, enforces strict field lengths, and sets `Cache-Control: no-store` on API responses.
-- **Zero Client Secrets:** All API keys and email credentials stay server-side in environment variables.
-- **HTTP Security Headers:** CSP, HSTS (2 years, includeSubDomains, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, strict referrer policy, and restricted browser permissions.
-- **Input Validation:** Client-side and server-side validation mirror each other for name, email, subject, and message lengths.
-- **Accessibility & Safety:** Skip link, ARIA labels, focus-visible outlines, reduced-motion support, `<noscript>` fallback, and hidden honeypot field.
-- **CSP-Safe Resume:** `resume.html` uses external `js/resume.js` (no inline `onclick` or `onerror` handlers) so strict CSP never blocks it.
+| Layer | Implementation |
+|---|---|
+| **Contact API** | `api/contact.js` — Resend HTTP API, no Nodemailer |
+| **Origin check** | Requests must match `ALLOWED_ORIGIN` |
+| **Payload limit** | 12KB cap |
+| **Anti-spam** | Honeypot field `website` + minimum fill time 1500ms |
+| **Rate limit** | 5 requests / 15 min per IP |
+| **Sanitization** | XSS strip + CRLF strip on all fields |
+| **Error logging** | Failures send `[Portfolio API Error]` email to `MAIL_TO` for permanent Gmail logging |
+| **Headers** | `vercel.json` — CSP, HSTS, X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy, Permissions-Policy |
+| **CSP** | `frame-ancestors` set via HTTP header (ignored in `<meta>`) |
+| **Inline JS** | None — external JS files only, so `script-src 'self'` holds |
+| **Resume** | CSP-safe — no inline `onclick` / `onerror`; handlers live in `js/resume.js` |
+| **AI Automation** | Credentials isolated in n8n local store; only sanitized proof screenshots committed; no secrets in repo |
 
 ---
 
 ## Auto-Updating Features
 
-The portfolio stays current automatically without requiring code changes every year:
+All values are computed at runtime — no manual edits needed:
 
-- **Copyright Year:** Footer year updates automatically via JavaScript (`new Date().getFullYear()`).
-- **Experience Duration:** Experience range (`2026 – Present`) and years count (`1+ yr`, `2+ yr`, etc.) calculate dynamically based on the start year.
-- **Production Projects Counter:** Stats project count reads the actual number of `.project-card` elements.
-- **Technologies Counter:** Stats technology count reads the unique `.tech-tags` items rendered in the Skills section.
-- **Resume Sync:** `resume.html` uses the same dynamic experience logic via `js/resume.js`.
-
----
-
-## Contact Form Behavior
-
-| Condition | Behavior |
-| :--- | :--- |
-| **Env vars configured correctly** | Submission delivers email via Resend API → auto-forwarded to primary Gmail inbox. |
-| **Bot / Honeypot triggered** | Returns `200 OK` silently without sending email. |
-| **Rate limit exceeded** | Returns `429 Too Many Requests`. |
-| **Missing env vars** | Returns `500` with `"Email service is not configured."` |
-| **Resend API error / exception** | Sends `[Portfolio API Error]` mail to `MAIL_TO` and returns `500` with a friendly message. |
-
----
-
-## Customization Guide
-
-- **Name & Role:** `index.html` hero section, `resume.html` header.
-- **Contact Info:** `index.html` contact section + footer, `resume.html` contact row.
-- **Projects & Links:** `index.html` `.project-card` blocks with `data-category` (`fullstack`, `ai`, `ecommerce`).
-- **Skills:** `index.html` skills section, `resume.html` skills grid.
-- **Theme Colors:** `css/styles.css` `:root` and `[data-theme="light"]` custom properties.
-- **Social Links:** `index.html` hero socials, footer, JSON-LD `sameAs`, `resume.html` contact row.
-- **Resume Content:** Edit `resume.html` → re-export `assets/resume.pdf`.
-- **SEO Metadata:** `index.html` meta tags, Open Graph, Twitter Cards, and JSON-LD Person schema.
-- **API Logic:** `api/contact.js` for contact validation and Resend delivery; `api/health.js` for health checks.
-
----
-
-## Browser Support
-
-- Chrome, Edge, Firefox, Safari (latest 2 versions)
-- Mobile Chrome and Safari
-- JavaScript ES6+ required for interactive features
-- Graceful `<noscript>` fallback for core content
-
----
-
-## Author
-
-<div align="center">
-
-**Hafiz Asadullah Khan**  
-Full-Stack Web Developer · Sahiwal, Pakistan (Working Globally)
-
-[![GitHub](https://img.shields.io/badge/GitHub-hafizasadullahkhan--dev-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/hafizasadullahkhan-dev)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-hafiz--asadullah--khan--dev-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hafiz-asadullah-khan-dev-302052455/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-hafizasadullahkhan.dev-38bdf8?style=flat-square&logo=vercel&logoColor=white)](https://hafizasadullahkhan.dev)
-[![Email](https://img.shields.io/badge/Email-hafizasadullahkhan.dev@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:hafizasadullahkhan.dev@gmail.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-+92%20344%207550794-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/923447550794)
-
-</div>
+- **Copyright year** — `data-current-year` / `#current-year`
+- **Experience range** — `data-exp-range` (e.g. `2026 – Present`)
+- **Experience years** — `data-exp-years` (e.g. `1+`)
+- **Projects count** — reads `.project-card` count
+- **Technologies count** — unique `.tech-tags` values
+- **Resume page** — inherits the same experience/date logic via `js/resume.js`
 
 ---
 
@@ -393,8 +277,6 @@ Full-Stack Web Developer · Sahiwal, Pakistan (Working Globally)
 
 MIT © 2026 Hafiz Asadullah Khan
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the conditions of the MIT License.
-
-See the [LICENSE](LICENSE) file for full details.
+See [LICENSE](LICENSE) for details.
 
 <div align="center"><sub>Built with ❤️ for production-ready, secure web applications</sub><br/><br/><strong>By Hafiz Asadullah Khan</strong></div>
