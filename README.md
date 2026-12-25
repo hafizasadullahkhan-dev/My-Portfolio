@@ -29,9 +29,9 @@ A security-first personal portfolio and AI automation showcase built with pure H
 
 ---
 
-## Preview
+## 📸 Portfolio Preview
 
-![Portfolio Preview](assets/portfolio-preview.png)
+<img width="1234" height="944" alt="Screenshot 2026-12-21 224630" src="https://github.com/user-attachments/assets/cc328bb0-e151-4d32-8130-3fb2708d7e37" />
 
 ---
 
