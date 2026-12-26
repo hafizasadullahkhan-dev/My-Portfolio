@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture and AI customer support." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, and scheduled appointment reminders." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,10 +31,10 @@
       <span class="auto-badge">AI Automation Showcase</span>
       <h1>Secure n8n Workflows Built for Real Business Workflows</h1>
       <p class="auto-lead">
-        Production-ready automation demos built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — designed with validation, error handling, and credential isolation.
+        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — designed with validation, error handling, and credential isolation.
       </p>
       <div class="auto-stats">
-        <div class="auto-stat"><strong>2</strong><span>Live Workflows</span></div>
+        <div class="auto-stat"><strong>3</strong><span>Live Workflows</span></div>
         <div class="auto-stat"><strong>100%</strong><span>Free-Tier Stack</span></div>
         <div class="auto-stat"><strong>0</strong><span>Secrets in Repo</span></div>
       </div>
@@ -104,9 +104,34 @@
       </div>
     </section>
 
+    <section class="auto-section">
+      <h2>Workflow 03 — Scheduled Appointment Reminder</h2>
+      <p>
+        Daily scheduled run that reads appointments from MongoDB Atlas and sends reminder emails via Gmail SMTP — built on a Schedule Trigger with no external cron service.
+      </p>
+      <div class="flow-grid" aria-label="Workflow 3 architecture">
+        <div class="flow-node">Schedule Trigger<br /><small>Daily 9:00 AM</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">MongoDB Atlas<br /><small>appointments collection</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Gmail SMTP<br /><small>Reminder Email</small></div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-03-canvas.png" alt="n8n canvas showing Schedule Trigger, MongoDB Find Documents, and Gmail Send Email nodes connected" data-lightbox="Workflow 03 — Canvas" loading="lazy" />
+          <figcaption>Workflow Canvas</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="assets/automation/workflow-03-email.png" alt="Gmail inbox showing appointment reminder email sent by n8n workflow" data-lightbox="Workflow 03 — Reminder Email" loading="lazy" />
+          <figcaption>Reminder Email</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="auto-section auto-cta">
       <h2>Need an AI Automation for Your Business?</h2>
-      <p>Lead capture, customer support bots, CRM sync, and WhatsApp workflows — built securely and documented clearly.</p>
+      <p>Lead capture, customer support bots, appointment reminders, CRM sync, and WhatsApp workflows — built securely and documented clearly.</p>
       <a class="btn-primary" href="index.html#contact">Start a Conversation</a>
     </section>
   </main>
