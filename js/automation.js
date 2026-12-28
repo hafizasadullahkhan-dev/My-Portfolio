@@ -33,7 +33,11 @@
 
   triggers.forEach((img) => {
     img.addEventListener("click", () => {
-      openLightbox(img.getAttribute("src"), img.getAttribute("data-lightbox"), img.getAttribute("alt"));
+      openLightbox(
+        img.getAttribute("src"),
+        img.getAttribute("data-lightbox"),
+        img.getAttribute("alt")
+      );
     });
   });
 

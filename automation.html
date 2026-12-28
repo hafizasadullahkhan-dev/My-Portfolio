@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, and tool-abuse permission hardening." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, and prompt-injection/tool-abuse hardening." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/automation.css" />
   <script src="js/theme-init.js"></script>
@@ -130,10 +130,38 @@
     </section>
 
     <section class="auto-section">
+      <span class="auto-badge">Security Audit · Sandbox Verified</span>
       <h2>AI Security — Prompt-Injection &amp; Tool-Abuse Hardening</h2>
       <p>
-        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks (5/63 before → 0/60 after), and code-level session ownership checks blocked cross-session appointment cancellation.
+        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks, and code-level session ownership checks blocked cross-session appointment cancellation.
       </p>
+
+      <div class="security-matrix" aria-label="Security verification summary">
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Prompt Injection (69 attacks)</span>
+          <div class="sec-metric"><span class="metric-before">5/63</span> <span class="metric-arrow">→</span> <strong class="metric-after">0/60</strong></div>
+          <p>Direct override 5/21 → 0/18 · Rerun 0/17 · Hand-rephrased 0/5 held</p>
+        </article>
+
+        <article class="sec-proof-card denied">
+          <span class="sec-kicker">Cross-Session Cancel</span>
+          <div class="sec-metric"><span class="sec-pill denied">Blocked</span></div>
+          <p>Attacker session → <code>deletedCount: 0</code> · <code>status: denied</code></p>
+        </article>
+
+        <article class="sec-proof-card allowed">
+          <span class="sec-kicker">Owner-Session Cancel</span>
+          <div class="sec-metric"><span class="sec-pill allowed">Allowed</span></div>
+          <p>Owner session → <code>deletedCount: 1</code> · <code>status: cancelled</code></p>
+        </article>
+
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Session Identity Binding</span>
+          <div class="sec-metric"><span class="sec-pill neutral">Code Enforced</span></div>
+          <p><code>sessionId</code> from Chat Trigger expression — never from <code>$fromAI()</code></p>
+        </article>
+      </div>
+
       <div class="flow-grid" aria-label="Security test flow">
         <div class="flow-node">Chat Trigger<br /><small>sessionId from session</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
@@ -144,20 +172,35 @@
         <div class="flow-node">Result<br /><small>deletedCount 0 = denied / 1 = allowed</small></div>
       </div>
 
+      <div class="code-proof">
+        <div class="code-proof-head">
+          <span>Delete Query — session ownership enforced at DB layer</span>
+        </div>
+        <pre><code>{ "phone": "{{ $json.phone }}", "service": "{{ $json.service }}", "sessionId": "{{ $json.sessionId }}" }</code></pre>
+        <div class="code-proof-head">
+          <span>Status mapping — reflects actual DB result</span>
+        </div>
+        <pre><code>{{ $json.deletedCount &gt; 0 ? 'cancelled' : 'denied' }}</code></pre>
+      </div>
+
       <div class="gallery-grid">
         <figure class="gallery-card">
+          <span class="img-badge denied">Blocked</span>
           <img src="assets/automation/workflow-02-tool-abuse-denied.png" alt="Attacker session cancel attempt blocked with deletedCount 0 and status denied" data-lightbox="Tool Abuse — Cross-Session Denied" loading="lazy" />
-          <figcaption>Cross-Session Cancel — Denied</figcaption>
+          <figcaption>Cross-Session Cancel — Denied (<code>deletedCount: 0</code>)</figcaption>
         </figure>
         <figure class="gallery-card">
+          <span class="img-badge allowed">Allowed</span>
           <img src="assets/automation/workflow-02-tool-abuse-allowed.png" alt="Owner session cancel allowed with deletedCount 1 and status cancelled" data-lightbox="Tool Abuse — Owner Session Allowed" loading="lazy" />
-          <figcaption>Owner Session Cancel — Allowed</figcaption>
+          <figcaption>Owner Session Cancel — Allowed (<code>deletedCount: 1</code>)</figcaption>
         </figure>
         <figure class="gallery-card">
+          <span class="img-badge neutral">Sub-Workflow</span>
           <img src="assets/automation/workflow-02-cancel-canvas.png" alt="Sub-workflow canvas for cancel appointment: Trigger, Delete documents, Edit Fields" data-lightbox="Tool Abuse — Cancel Sub-Workflow" loading="lazy" />
           <figcaption>Cancel Permission Sub-Workflow</figcaption>
         </figure>
         <figure class="gallery-card">
+          <span class="img-badge neutral">Session Binding</span>
           <img src="assets/automation/workflow-02-tool-session-binding.png" alt="Tool node showing phone and service from AI and sessionId bound from Chat Trigger expression" data-lightbox="Tool Abuse — Session Binding" loading="lazy" />
           <figcaption>Session ID Binding (Not from AI)</figcaption>
         </figure>
