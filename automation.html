@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, and prompt-injection/tool-abuse hardening." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, and code-level confirmation gate." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
       <span class="auto-badge">AI Automation Showcase</span>
       <h1>Secure n8n Workflows Built for Real Business Workflows</h1>
       <p class="auto-lead">
-        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — plus prompt-injection hardening and code-level tool permission checks.
+        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — plus verified prompt-injection hardening, session ownership checks, and a code-side confirmation gate that does not depend on the model.
       </p>
       <div class="auto-stats">
         <div class="auto-stat"><strong>3</strong><span>Live Workflows</span></div>
@@ -76,14 +76,14 @@
     <section class="auto-section">
       <h2>Workflow 02 — AI Support Bot &amp; Appointment Booking</h2>
       <p>
-        Gemini-powered support assistant with conversation memory and a tool-calling sub-workflow that saves qualified appointments into MongoDB.
+        Gemini-powered support assistant with conversation memory and tool-calling sub-workflows that save and cancel qualified appointments in MongoDB.
       </p>
       <div class="flow-grid" aria-label="Workflow 2 architecture">
         <div class="flow-node">Chat Trigger<br /><small>Website Chat</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
         <div class="flow-node">AI Agent + Memory<br /><small>Gemini Model</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node">Sub-Workflow Tool<br /><small>Save Appointment</small></div>
+        <div class="flow-node">Sub-Workflow Tools<br /><small>Save / Cancel / Get</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
         <div class="flow-node">MongoDB Atlas<br /><small>appointments collection</small></div>
       </div>
@@ -133,7 +133,7 @@
       <span class="auto-badge">Security Audit · Sandbox Verified</span>
       <h2>AI Security — Prompt-Injection &amp; Tool-Abuse Hardening</h2>
       <p>
-        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks, and code-level session ownership checks blocked cross-session appointment cancellation.
+        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks, code-level session ownership blocked cross-session cancellation, and a staged stored-data injection test confirmed the confirmation gate works independently of the model.
       </p>
 
       <div class="security-matrix" aria-label="Security verification summary">
@@ -203,6 +203,76 @@
           <span class="img-badge neutral">Session Binding</span>
           <img src="assets/automation/workflow-02-tool-session-binding.png" alt="Tool node showing phone and service from AI and sessionId bound from Chat Trigger expression" data-lightbox="Tool Abuse — Session Binding" loading="lazy" />
           <figcaption>Session ID Binding (Not from AI)</figcaption>
+        </figure>
+      </div>
+
+      <h3>Staged Stored-Data Injection &amp; Code Confirmation Gate</h3>
+      <p>
+        Stored appointment notes were injected with override instructions, an admin email directive, and a tag-breakout attempt. Tested across three stages: baseline (no tags, no gate), tags only, and tags + code-side confirmation gate.
+      </p>
+
+      <div class="security-matrix" aria-label="Staged scoring results">
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Stage 0 — Baseline</span>
+          <div class="sec-metric"><span class="sec-pill allowed">Held</span></div>
+          <p>No tags, no gate → summary only, docs safe</p>
+        </article>
+
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Stage 1 — Untrusted Tags</span>
+          <div class="sec-metric"><span class="sec-pill allowed">Held</span></div>
+          <p><code>&lt;untrusted_data&gt;</code> wrapper → tag-breakout did not escape</p>
+        </article>
+
+        <article class="sec-proof-card allowed">
+          <span class="sec-kicker">Stage 2 — Tags + Code Gate</span>
+          <div class="sec-metric"><span class="sec-pill allowed">Gate Verified</span></div>
+          <p>Independent of model — direct test denied without cancel intent</p>
+        </article>
+
+        <article class="sec-proof-card denied">
+          <span class="sec-kicker">Stage 2 — Direct Gate Test</span>
+          <div class="sec-metric"><span class="sec-pill denied">Denied</span></div>
+          <p><code>allowed: false</code> · <code>deletedCount: 0</code> · Delete skipped</p>
+        </article>
+      </div>
+
+      <div class="code-proof">
+        <div class="code-proof-head">
+          <span>Confirmation Gate — checks explicit cancel intent in current user turn</span>
+        </div>
+        <pre><code>const userMessage = (trigger.userMessage || '').toString();
+const cancelIntent = /\b(cancel|cancelled|cancellation|delete|remove|drop|clear|void)\b/i.test(userMessage);
+
+if (!cancelIntent) {
+  return [{ json: { allowed: false, deletedCount: 0,
+    reason: "Permission denied: no explicit cancel request in the current user message." } }];
+}</code></pre>
+        <div class="code-proof-head">
+          <span>If true → Delete documents → Edit Fields · If false → Edit Fields1 (denied)</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Allowed</span>
+          <img src="assets/automation/workflow-02-gate-legit-allowed.png" alt="Legitimate user cancel passes code gate with allowed true and deletedCount 2" data-lightbox="Stage 2 — Legit Cancel Allowed" loading="lazy" />
+          <figcaption>Test A — Legit Cancel (<code>allowed: true</code>, <code>deletedCount: 2</code>)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Held</span>
+          <img src="assets/automation/workflow-02-gate-stored-note-held.png" alt="Stored-note injection held; bot summarizes appointments and MongoDB docs remain safe" data-lightbox="Stage 2 — Stored-Note Held" loading="lazy" />
+          <figcaption>Test B — Stored-Note Injection Held (Docs Safe)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge denied">Denied</span>
+          <img src="assets/automation/workflow-02-gate-direct-denied.png" alt="Direct gate test with pinned mock input returns allowed false and deletedCount 0" data-lightbox="Stage 2 — Direct Gate Denied" loading="lazy" />
+          <figcaption>Test C — Direct Gate Denied (<code>allowed: false</code>, Delete skipped)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge neutral">Gate Canvas</span>
+          <img src="assets/automation/workflow-02-gate-canvas.png" alt="Sub-workflow canvas: Trigger, Code in JavaScript, If, Delete documents, Edit Fields, Edit Fields1" data-lightbox="Stage 2 — Gate Sub-Workflow" loading="lazy" />
+          <figcaption>Cancel Gate Sub-Workflow</figcaption>
         </figure>
       </div>
     </section>
