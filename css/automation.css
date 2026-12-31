@@ -443,3 +443,49 @@ body {
   .flow-grid { flex-direction: column; align-items: stretch; }
   .gallery-card img { height: 180px; }
 }
+
+/* Known Limitations callout */
+.limitations-callout {
+  background: rgba(248, 113, 113, 0.06);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.limitations-callout h4 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--auto-red);
+  letter-spacing: 0.02em;
+}
+
+.limitations-callout ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.limitations-callout li {
+  font-size: 0.86rem;
+  color: var(--auto-muted);
+  line-height: 1.55;
+  padding-left: 16px;
+  position: relative;
+}
+
+.limitations-callout li::before {
+  content: "!";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  color: var(--auto-red);
+}
+
+.limitations-callout strong {
+  color: var(--auto-text);
+}

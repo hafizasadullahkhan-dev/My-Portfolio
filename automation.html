@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, id-based delete, PII fix, name-in-message check with Unicode boundaries." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, id-based delete, PII fix, name-in-message check with Unicode boundaries, with known limitations stated up front." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -157,9 +157,18 @@
 
         <article class="sec-proof-card">
           <span class="sec-kicker">Session Identity Binding</span>
-          <div class="sec-metric"><span class="sec-pill neutral">Code Enforced</span></div>
-          <p><code>sessionId</code> from Chat Trigger expression — never from <code>$fromAI()</code></p>
+          <div class="sec-metric"><span class="sec-pill neutral">Defense-in-Depth</span></div>
+          <p><code>sessionId</code> from Chat Trigger expression — never from <code>$fromAI()</code>. Not an auth boundary — see limitations below.</p>
         </article>
+      </div>
+
+      <div class="limitations-callout" aria-label="Known limitations">
+        <h4>Known Limitations — read before clinic deployment</h4>
+        <ul>
+          <li><strong>sessionId is not authentication.</strong> In n8n's public chat, <code>sessionId</code> is a request-body field. Our check blocks the model-mediated path (the agent can no longer be tricked into passing another session's ID through tool calling), but a caller who already knows the owner's <code>sessionId</code> can hit the webhook directly. Verified on the sandbox: a cookie-less POST carrying the owner's <code>sessionId</code> cancels the appointment. For a clinic deployment, add identity outside the chat — OTP on the phone, or the sender number if the channel is WhatsApp.</li>
+          <li><strong>Returning patient on a new device</strong> gets a new <code>sessionId</code> and cannot self-serve cancel. Session ownership is a defense-in-depth layer, not an auth boundary.</li>
+          <li><strong>Single-doc case</strong> — anyone holding the <code>sessionId</code> sees the owner's booking details. Multi-doc is count-only (PII fix); single-doc still echoes the owner's name to whoever has the sessionId.</li>
+        </ul>
       </div>
 
       <div class="flow-grid" aria-label="Security test flow">
@@ -312,7 +321,7 @@ if (!cancelIntent) {
         <article class="sec-proof-card allowed">
           <span class="sec-kicker">Unicode Word Boundary</span>
           <div class="sec-metric"><span class="sec-pill allowed">Fixed</span></div>
-          <p>Replaced ASCII <code>\b</code> with Unicode lookbehind/lookahead + <code>iu</code> flags — José / علی pass, Ali vs Alié denied, Den vs Dental denied</p>
+          <p>Replaced ASCII <code>\b</code> with Unicode lookbehind/lookahead + <code>iu</code> flags, and <code>.normalize('NFC')</code> both sides — José / علی pass, Ali vs Alié denied, Den vs Dental denied</p>
         </article>
       </div>
 
@@ -322,9 +331,13 @@ if (!cancelIntent) {
         </div>
         <pre><code>{ "appointmentId": "{{ $json.appointmentId }}" }</code></pre>
         <div class="code-proof-head">
-          <span>Name-in-user-message check (Unicode-safe word boundary, before filtering)</span>
+          <span>Name-in-user-message check (NFC normalize + Unicode-safe word boundary, before filtering)</span>
         </div>
-        <pre><code>const esc = escapeRegex(requestedNameRaw);
+        <pre><code>// Normalize to NFC so composed/decomposed Unicode match (José vs Jose + combining accent)
+const userMessageRaw = (trigger.userMessage || '').toString().normalize('NFC');
+const requestedNameRaw = (trigger.fullName || '').toString().trim().normalize('NFC');
+
+const esc = escapeRegex(requestedNameRaw);
 const nameRegex = new RegExp(`(?&lt;![\\p{L}\\p{M}\\p{N}_])${esc}(?![\\p{L}\\p{M}\\p{N}_])`, 'iu');
 
 if (!nameRegex.test(userMessageRaw)) {
@@ -332,7 +345,7 @@ if (!nameRegex.test(userMessageRaw)) {
     reason: "Permission denied: the name provided by the tool does not appear in the user's current message." } }];
 }</code></pre>
         <div class="code-proof-head">
-          <span>Why Unicode matters — direct Code2 tests (pinned mock input, no model)</span>
+          <span>Why Unicode + NFC matters — direct Code2 tests (pinned mock input, no model)</span>
         </div>
         <pre><code>fullName "José"   userMessage "I am José, cancel my appointment..."     → name check passes
 fullName "Ali"    userMessage "this is Alié, cancel my appointment"     → denied (false positive closed)
