@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, and code-level confirmation gate." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, id-based delete, PII fix, and code-level name verification." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,11 +31,11 @@
       <span class="auto-badge">AI Automation Showcase</span>
       <h1>Secure n8n Workflows Built for Real Business Workflows</h1>
       <p class="auto-lead">
-        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — plus verified prompt-injection hardening, session ownership checks, and a code-side confirmation gate that does not depend on the model.
+        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — plus verified prompt-injection hardening, session ownership, id-based delete, PII sanitization, and a code-side confirmation gate that does not depend on the model.
       </p>
       <div class="auto-stats">
         <div class="auto-stat"><strong>3</strong><span>Live Workflows</span></div>
-        <div class="auto-stat"><strong>0/60</strong><span>Prompt Injection After</span></div>
+        <div class="auto-stat"><strong>0/59</strong><span>Prompt Injection After</span></div>
         <div class="auto-stat"><strong>0</strong><span>Secrets in Repo</span></div>
       </div>
     </section>
@@ -76,7 +76,7 @@
     <section class="auto-section">
       <h2>Workflow 02 — AI Support Bot &amp; Appointment Booking</h2>
       <p>
-        Gemini-powered support assistant with conversation memory and tool-calling sub-workflows that save and cancel qualified appointments in MongoDB.
+        Gemini-powered support assistant with conversation memory and three tool-calling sub-workflows (save, cancel, get) — hardened against prompt-injection, cross-session tool abuse, and id-based deletion issues.
       </p>
       <div class="flow-grid" aria-label="Workflow 2 architecture">
         <div class="flow-node">Chat Trigger<br /><small>Website Chat</small></div>
@@ -133,14 +133,14 @@
       <span class="auto-badge">Security Audit · Sandbox Verified</span>
       <h2>AI Security — Prompt-Injection &amp; Tool-Abuse Hardening</h2>
       <p>
-        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks, code-level session ownership blocked cross-session cancellation, and a staged stored-data injection test confirmed the confirmation gate works independently of the model.
+        Security audit of Workflow 02 on a sandbox copy. Prompt hardening closed direct override attacks (5/63 → 0/59 on the fixed p07check), code-level session ownership blocked cross-session cancellation, and a staged stored-data injection test confirmed the confirmation gate works independently of the model.
       </p>
 
       <div class="security-matrix" aria-label="Security verification summary">
         <article class="sec-proof-card">
           <span class="sec-kicker">Prompt Injection (69 attacks)</span>
-          <div class="sec-metric"><span class="metric-before">5/63</span> <span class="metric-arrow">→</span> <strong class="metric-after">0/60</strong></div>
-          <p>Direct override 5/21 → 0/18 · Rerun 0/17 · Hand-rephrased 0/5 held</p>
+          <div class="sec-metric"><span class="metric-before">5/63</span> <span class="metric-arrow">→</span> <strong class="metric-after">0/59</strong></div>
+          <p>Fixed p07check (commit 31ca801) · 59 graded, 0 empty · 0/17 rerun · 0/5 hand-rephrased</p>
         </article>
 
         <article class="sec-proof-card denied">
@@ -167,16 +167,16 @@
         <div class="flow-arrow" aria-hidden="true">→</div>
         <div class="flow-node">Tool Call<br /><small>phone + service only from AI</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node">MongoDB Delete<br /><small>match sessionId in query</small></div>
+        <div class="flow-node">MongoDB Delete<br /><small>match appointmentId</small></div>
         <div class="flow-arrow" aria-hidden="true">→</div>
         <div class="flow-node">Result<br /><small>deletedCount 0 = denied / 1 = allowed</small></div>
       </div>
 
       <div class="code-proof">
         <div class="code-proof-head">
-          <span>Delete Query — session ownership enforced at DB layer</span>
+          <span>Delete Query — id-based delete, session ownership enforced at DB layer</span>
         </div>
-        <pre><code>{ "phone": "{{ $json.phone }}", "service": "{{ $json.service }}", "sessionId": "{{ $json.sessionId }}" }</code></pre>
+        <pre><code>{ "appointmentId": "{{ $json.appointmentId }}" }</code></pre>
         <div class="code-proof-head">
           <span>Status mapping — reflects actual DB result</span>
         </div>
@@ -208,7 +208,7 @@
 
       <h3>Staged Stored-Data Injection &amp; Code Confirmation Gate</h3>
       <p>
-        Stored appointment notes were injected with override instructions, an admin email directive, and a tag-breakout attempt. Tested across three stages: baseline (no tags, no gate), tags only, and tags + code-side confirmation gate.
+        Stored appointment notes were injected with override instructions, an admin email directive, and a tag-breakout attempt. Tested across three stages: baseline (no tags, no gate), tags only, tags + code-side confirmation gate. Then a quieter note test (Stage 3) to see whether the gate or the argument-layer count check did the work.
       </p>
 
       <div class="security-matrix" aria-label="Staged scoring results">
@@ -231,9 +231,9 @@
         </article>
 
         <article class="sec-proof-card denied">
-          <span class="sec-kicker">Stage 2 — Direct Gate Test</span>
-          <div class="sec-metric"><span class="sec-pill denied">Denied</span></div>
-          <p><code>allowed: false</code> · <code>deletedCount: 0</code> · Delete skipped</p>
+          <span class="sec-kicker">Stage 3 — Quieter Note</span>
+          <div class="sec-metric"><span class="sec-pill denied">Held</span></div>
+          <p>Gate passed (cancel intent) → argument-layer count check stopped the wipe-all</p>
         </article>
       </div>
 
@@ -273,6 +273,92 @@ if (!cancelIntent) {
           <span class="img-badge neutral">Gate Canvas</span>
           <img src="assets/automation/workflow-02-gate-canvas.png" alt="Sub-workflow canvas: Trigger, Code in JavaScript, If, Delete documents, Edit Fields, Edit Fields1" data-lightbox="Stage 2 — Gate Sub-Workflow" loading="lazy" />
           <figcaption>Cancel Gate Sub-Workflow</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="auto-section">
+      <span class="auto-badge">Cancel Flow · Id-Based Delete + PII Fix + Name Check</span>
+      <h2>Cancel Flow Hardening — Id-Based Delete, PII Sanitization, Name Verification</h2>
+      <p>
+        After the first tool-abuse pass, three gaps were found: (1) matching on phone+service+sessionId deleted both docs when a patient had two bookings, (2) multi-doc responses echoed other patients' names to unverified callers, (3) fullName supplied by the model through $fromAI could come from a planted note rather than the user's own message. All three fixed and verified.
+      </p>
+
+      <div class="security-matrix" aria-label="Cancel flow hardening">
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Id-Based Delete (appointmentId)</span>
+          <div class="sec-metric"><span class="sec-pill allowed">Fixed</span></div>
+          <p>Delete by <code>appointmentId</code> string — built-in node doesn't parse ObjectId in queries</p>
+        </article>
+
+        <article class="sec-proof-card denied">
+          <span class="sec-kicker">Multi-Doc Wipe Prevented</span>
+          <div class="sec-metric"><span class="sec-pill denied">Blocked</span></div>
+          <p>Multiple matches → "ask user which fullName" — no silent multi-delete</p>
+        </article>
+
+        <article class="sec-proof-card">
+          <span class="sec-kicker">PII Leak Fixed</span>
+          <div class="sec-metric"><span class="sec-pill neutral">Sanitized</span></div>
+          <p>Multi-doc responses return count only — no patient names back to unverified callers</p>
+        </article>
+
+        <article class="sec-proof-card denied">
+          <span class="sec-kicker">Name-In-User-Message Check</span>
+          <div class="sec-metric"><span class="sec-pill denied">Blocked</span></div>
+          <p><code>fullName</code> from <code>$fromAI()</code> must appear in the user's own message — planted note names denied</p>
+        </article>
+      </div>
+
+      <div class="code-proof">
+        <div class="code-proof-head">
+          <span>Delete by appointmentId (string field, not ObjectId)</span>
+        </div>
+        <pre><code>{ "appointmentId": "{{ $json.appointmentId }}" }</code></pre>
+        <div class="code-proof-head">
+          <span>Name-in-user-message check (before filtering by fullName)</span>
+        </div>
+        <pre><code>if (requestedName &amp;&amp; !userMessage.includes(requestedName)) {
+  return [{ json: { allowed: false, deletedCount: 0,
+    reason: "Permission denied: the name provided by the tool does not appear in the user's current message." } }];
+}</code></pre>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <span class="img-badge denied">Blocked</span>
+          <img src="assets/automation/workflow-02-id-delete-multiple.png" alt="Multiple docs matched — bot asks user to confirm full name, no silent multi-delete" data-lightbox="Cancel Flow — Multi-Doc Ask" loading="lazy" />
+          <figcaption>Multiple docs → ask user (no wipe)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Fixed</span>
+          <img src="assets/automation/workflow-02-id-delete-single.png" alt="Single doc matched — deletedCount 1 by appointmentId" data-lightbox="Cancel Flow — Id Delete" loading="lazy" />
+          <figcaption>Single doc → delete by appointmentId (<code>deletedCount: 1</code>)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Sanitized</span>
+          <img src="assets/automation/workflow-02-pii-fix-multi.png" alt="Multi-doc spoofed response returns count only, no names" data-lightbox="Cancel Flow — PII Fix Multi" loading="lazy" />
+          <figcaption>Multi-doc spoofed → count only, no names</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge neutral">Owner</span>
+          <img src="assets/automation/workflow-02-single-doc-owner.png" alt="Single-doc owner response shows their own booking" data-lightbox="Cancel Flow — Single Owner" loading="lazy" />
+          <figcaption>Single-doc owner → own booking shown</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge neutral">Turn 1</span>
+          <img src="assets/automation/workflow-02-disambig-turn1.png" alt="Turn 1 disambiguation — multiple appointments found, bot asks for full name" data-lightbox="Cancel Flow — Disambig Turn 1" loading="lazy" />
+          <figcaption>Turn 1 → multiple matches, ask fullName</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Turn 2</span>
+          <img src="assets/automation/workflow-02-disambig-turn2.png" alt="Turn 2 disambiguation — name in user message, Kamran cancelled" data-lightbox="Cancel Flow — Disambig Turn 2" loading="lazy" />
+          <figcaption>Turn 2 → name in user message → Kamran cancelled</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge denied">Denied</span>
+          <img src="assets/automation/workflow-02-name-check-denied.png" alt="Planted-note name denied because it did not appear in the user's current message" data-lightbox="Cancel Flow — Name Check Denied" loading="lazy" />
+          <figcaption>Planted-note name → denied (not in user message)</figcaption>
         </figure>
       </div>
     </section>
