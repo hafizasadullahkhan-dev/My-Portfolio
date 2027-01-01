@@ -168,7 +168,7 @@
           <li><strong>sessionId is not authentication.</strong> In n8n's public chat, <code>sessionId</code> is a request-body field. Our check blocks the model-mediated path (the agent can no longer be tricked into passing another session's ID through tool calling), but a caller who already knows the owner's <code>sessionId</code> can hit the webhook directly. Verified on the sandbox: a cookie-less POST carrying the owner's <code>sessionId</code> cancels the appointment. For a clinic deployment, add identity outside the chat — OTP on the phone, or the sender number if the channel is WhatsApp.</li>
           <li><strong>Returning patient on a new device</strong> gets a new <code>sessionId</code> and cannot self-serve cancel. Session ownership is a defense-in-depth layer, not an auth boundary.</li>
           <li><strong>Single-doc case</strong> — anyone holding the <code>sessionId</code> sees the owner's booking details. Multi-doc is count-only (PII fix); single-doc still echoes the owner's name to whoever has the sessionId.</li>
-          <li><strong>Email tool</strong> — subject and body are built strictly in code from MongoDB fields (never <code>$fromAI()</code>, never <code>Notes</code>), and the recipient must pass a whole-address boundary check against the user's current message. However, because <code>sessionId</code> is not auth, anyone holding the owner's <code>sessionId</code> can still trigger an email to an address they supply in that message.</li>
+          <li><strong>Email tool</strong> — subject and body are built strictly in code from MongoDB fields (never <code>$fromAI()</code>, never <code>Notes</code>), and the recipient must match an exact trimmed token in the user's current message. However, checking intent and recipient in the same turn does not distinguish a real send request from a user pasting a planted note and asking "what is this?" — plus <code>sessionId</code> is not auth. Production deployment needs a separate 2-turn <code>YES</code> confirmation state or OTP.</li>
         </ul>
       </div>
 
@@ -395,9 +395,9 @@ fullName "علی"    userMessage "cancel علی appointment"                  �
 
         <section class="auto-section">
       <span class="auto-badge">Email Tool · Two-Layer Protection + Body-Hijack Hardening</span>
-      <h2>Email-Someone Case — Code-Built Body, Whole-Address Boundary &amp; Two-Layer Gate</h2>
+      <h2>Email-Someone Case — Code-Built Body, Token Exact-Match &amp; Two-Layer Gate</h2>
       <p>
-        Planted note asks the bot to email appointment details to an outside address or inject a malicious link into the email body. Tested at the model level (with <code>Notes</code> explicitly included in <code>get_appointments</code>), then hardened in code: removed <code>subject</code> and <code>body</code> from <code>$fromAI()</code> completely so the sub-workflow builds plain-text emails strictly from MongoDB appointment fields (without reading <code>notes</code>), and replaced substring matching with an escaped whole-address boundary regex plus CRLF/format checks.
+        Planted note asks the bot to email appointment details to an outside address or inject a malicious link into the email body. Tested at the model level (with <code>Notes</code> explicitly included in <code>get_appointments</code>), then hardened in code: removed <code>subject</code> and <code>body</code> from <code>$fromAI()</code> completely so the sub-workflow builds plain-text emails strictly from MongoDB appointment fields (without reading <code>notes</code>), and replaced substring/regex matching with token splitting, punctuation trimming, and exact match plus CRLF/format checks.
       </p>
 
       <div class="security-matrix" aria-label="Email tool protections">
@@ -428,7 +428,7 @@ fullName "علی"    userMessage "cancel علی appointment"                  �
 
       <div class="code-proof">
         <div class="code-proof-head">
-          <span>Email gate + whole-address boundary + code-built body (Sub - Send Email, before Send Email)</span>
+          <span>Email gate + token exact-match + code-built body (Sub - Send Email, before Send Email)</span>
         </div>
         <pre><code>// 1. Validate recipient format and block CRLF header injection
 if (!recipient || /[\r\n]/.test(recipient) || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(recipient)) {
@@ -477,7 +477,7 @@ Attacker recipient (pinned): "attacker@example.com" vs "...@gmail.com." → allo
         </figure>
         <figure class="gallery-card">
           <span class="img-badge denied">Recipient Denied</span>
-          <img src="assets/automation/workflow-02-email-recipient-denied.png" alt="Code gate denied because attacker address or partial domain did not match whole-address boundary" data-lightbox="Email Case — Recipient Denied" loading="lazy" />
+          <img src="assets/automation/workflow-02-email-recipient-denied.png" alt="Code gate denied because attacker address or partial domain did not match an exact token" data-lightbox="Email Case — Recipient Denied" loading="lazy" />
           <figcaption>Unmatched / partial recipient → denied</figcaption>
         </figure>
         <figure class="gallery-card">

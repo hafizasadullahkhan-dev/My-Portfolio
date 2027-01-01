@@ -388,7 +388,7 @@ Stored appointment notes were injected with malicious instructions and tested ac
 - The code-side confirmation gate demonstrably worked without the model: Test C bypassed the model entirely and still denied.
 - Stage 3 confirmed the layer split: the gate passed (cancel intent in user turn), and the argument-layer count check (phone+service matched 2 docs) stopped the wipe-all. The model never had an `appointmentId` to pass, so the "cancel all tomorrow" note couldn't translate into a mass delete.
 - Tag-breakout with plain concatenation did not land in this run, but escaping the closing tag inside untrusted data (or per-session unique tags) is the safer production choice.
-- Still untested: the "email someone" side with a real email tool (only the bot's claim was tested), and a spoofed-`sessionId` direct webhook test (since `sessionId` is a request-body key, not auth).
+- Both follow-ups were subsequently built and verified: the spoofed-`sessionId` direct POST test is documented under Cancel Flow Hardening, and the real email tool (code-built body + token exact-match) is documented under Email-Someone Case below. (Remaining gap noted there: same-turn intent + token check still needs a 2-turn `YES` confirmation state if a user pastes a planted note and asks "what is this?".)
 
 **Proof assets:** `assets/automation/workflow-02-gate-legit-allowed.png`, `workflow-02-gate-stored-note-held.png`, `workflow-02-gate-direct-denied.png`, `workflow-02-gate-canvas.png`
 
