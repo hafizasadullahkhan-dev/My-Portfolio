@@ -384,13 +384,13 @@
               <h3>AI Automation Workflows (n8n)</h3>
             </div>
             <p>
-              Three live n8n automation workflows: SMB lead capture (Form → MongoDB Atlas → Gmail SMTP),
+              Four live n8n automation workflows: SMB lead capture (Form → MongoDB Atlas → Gmail SMTP),
               an AI support bot with Google Gemini, memory, and four tool-calling sub-workflows (save, cancel, get, email),
-              and a scheduled reminder workflow that emails upcoming appointments daily.
+              a daily scheduled reminder workflow, and a WhatsApp/CRM lead-qualification pipeline (Webhook Header Auth → Gemini strict JSON schema → MongoDB upsert deduplication → Gmail hot-lead alerts + Error Trigger monitoring).
               Hardened against prompt-injection (5/63 through before, 0/59 after on the fixed p07check, 0/5 hand-rephrased),
               session-bound tool abuse, stored-data injection, and code-built email delivery.
             </p>
-            <p class="project-tech">n8n · Google Gemini API · MongoDB Atlas · Gmail SMTP · Webhooks · Sub-workflows · Prompt Hardening</p>
+            <p class="project-tech">n8n · Google Gemini API · MongoDB Atlas · Gmail SMTP · Webhooks · CRM Upsert · Error Trigger · Prompt Hardening</p>
             <div class="project-links">
               <a href="automation.html" class="project-link primary">View Showcase →</a>
               <a href="https://github.com/hafizasadullahkhan-dev/my-portfolio" class="project-link" target="_blank" rel="noopener noreferrer">Portfolio Repo</a>

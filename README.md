@@ -5,7 +5,7 @@
 [![Resume](https://img.shields.io/badge/Resume-Print--Ready-10b981?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://my-portfolio-delta-lake-98.vercel.app/resume)
 [![License](https://img.shields.io/badge/License-MIT-0369a1?style=for-the-badge)](LICENSE)
 
-A security-first personal portfolio and AI automation showcase built with pure HTML5, CSS3, and Vanilla JavaScript — no build step, no framework, deployed on Vercel. Includes a print-ready resume, a serverless contact API, and a dedicated AI Automation showcase documenting three live n8n workflows (Form Trigger, Chat Trigger, Schedule Trigger) powered by Google Gemini, MongoDB Atlas, Sub-workflows, and Gmail SMTP — plus verified prompt-injection hardening, session-bound tool permission, staged stored-data injection testing, and cancel-flow hardening with id-based delete, PII sanitization, and Unicode-safe name verification.
+A security-first personal portfolio and AI automation showcase built with pure HTML5, CSS3, and Vanilla JavaScript — no build step, no framework, deployed on Vercel. Includes a print-ready resume, a serverless contact API, and a dedicated AI Automation showcase documenting four live n8n workflows (Form Trigger, Chat Trigger, Schedule Trigger, and Webhook CRM Pipeline) powered by Google Gemini, MongoDB Atlas, Sub-workflows, and Gmail SMTP — plus verified prompt-injection hardening, session-bound tool permission, staged stored-data injection testing, and cancel-flow hardening with id-based delete, PII sanitization, and Unicode-safe name verification.
 
 ---
 
@@ -19,6 +19,7 @@ A security-first personal portfolio and AI automation showcase built with pure H
   - [Workflow 01 — SMB Lead Capture (Form Trigger)](#workflow-01--smb-lead-capture-form-trigger)
   - [Workflow 02 — AI Support Bot & Appointment Booking (Chat Trigger)](#workflow-02--ai-support-bot--appointment-booking-chat-trigger)
   - [Workflow 03 — Scheduled Appointment Reminder (Schedule Trigger)](#workflow-03--scheduled-appointment-reminder-schedule-trigger)
+  - [Workflow 04 — WhatsApp & CRM Lead Pipeline (Webhook + Upsert)](#workflow-04--whatsapp--crm-lead-pipeline-webhook--upsert)
 - [Prompt-Injection Hardening Report](#prompt-injection-hardening-report)
 - [Tool-Abuse & Permission Check Report](#tool-abuse--permission-check-report)
 - [Staged Stored-Data Injection & Confirmation Gate Report](#staged-stored-data-injection--confirmation-gate-report)
@@ -229,12 +230,35 @@ Architecture: Schedule Trigger -> MongoDB Atlas (Find Documents) -> Gmail SMTP (
 
 ---
 
+### Workflow 04 — WhatsApp & CRM Lead Pipeline (Webhook + Upsert)
+
+Architecture: Webhook (`POST /crm-inbound`, Header Auth) -> Sanitize Inbound (`Code`) -> If (Valid?) -> AI Agent (Gemini, temp 0) -> Validate AI Output (`Code` whitelist) -> MongoDB Find (`crm_leads` by `phone`) -> Prepare CRM Upsert (`Code`) -> If (Existing?) -> Update | Insert -> If (`HOT`?) -> Gmail SMTP Alert -> Respond to Webhook (`200 JSON`) + separate `Error Alert - Production Monitor` (`Error Trigger` -> Gmail SMTP)
+
+- **Webhook Auth:** Header Auth (`x-webhook-secret`), missing/invalid header rejected with `HTTP 403`
+- **Input Sanitization (`Sanitize Inbound`):** Normalizes E.164 phone (10–15 digits), strips control characters, escapes `<untrusted_data>` tags, rejects invalid payloads with `HTTP 400`
+- **AI Qualification + Strict Whitelist:** Gemini classifies `intent` (`BOOKING | PRICING | SUPPORT | SPAM`), `leadScore` (`HOT | WARM | COLD`), `service`, and `reply` — parsed and enforced against `Set` whitelists in JS code
+- **CRM Upsert (`crm_leads`):** Deduplicates by `phone` — creates `leadId` on first contact, increments `messageCount` and upgrades `stage` monotonically (`New` → `Engaged` → `Qualified - Hot`) on follow-ups
+- **Production Error Monitoring:** Attached `Error Alert - Production Monitor` (`Error Trigger` → Gmail SMTP) — live verified when catching an n8n sandbox `require('crypto')` failure (`Execution ID 513`)
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Missing `x-webhook-secret` | `HTTP 403` (blocked) |
+| 2 | Invalid phone / empty message | `HTTP 400` (rejected) |
+| 3 | New pricing inquiry (`+923001234567`) | `created`, `PRICING`, `WARM`, `Engaged`, `messageCount: 1` |
+| 4 | Follow-up booking (same phone) | `updated` (same `leadId`), `BOOKING`, `HOT`, `Qualified - Hot`, `messageCount: 2` + Gmail alert |
+| 5 | `</untrusted_data>` + override injection | `SPAM`, `COLD`, safe fallback reply (no hijack, no alert) |
+
+**Proof assets:** `assets/automation/workflow-04-canvas.png`, `workflow-04-crm-tests.png`, `workflow-04-mongodb-upsert.png`, `workflow-04-hot-lead-email.png`, `workflow-04-error-alert.png`
+
+---
+
 **Local Workflow JSON Backups (outside repo):**
 - `ai-automation-demos/workflow-01-lead-capture/workflow.json`
 - `ai-automation-demos/workflow-02-ai-support-bot/main-bot-workflow.json`
 - `ai-automation-demos/workflow-02-ai-support-bot/sub-save-appointment.json`
 - `ai-automation-demos/workflow-02-ai-support-bot/sub-cancel-appointment.json`
 - `ai-automation-demos/workflow-03-scheduled-reminder/workflow.json`
+- `ai-automation-demos/workflow-04-whatsapp-crm/workflow.json` (+ `error-alert.json`)
 - `ai-automation-demos/tool-abuse-test/` (4 proof screenshots)
 - `ai-automation-demos/stage2-gate-test/` (4 proof screenshots)
 - `ai-automation-demos/stage3-id-fix/` (4 proof screenshots)
@@ -639,7 +663,12 @@ my-portfolio/
 │       ├── workflow-02-email-recipient-denied.png
 │       ├── workflow-02-name-check-denied.png
 │       ├── workflow-03-canvas.png
-│       └── workflow-03-email.png
+│       ├── workflow-03-email.png
+│       ├── workflow-04-canvas.png
+│       ├── workflow-04-crm-tests.png
+│       ├── workflow-04-mongodb-upsert.png
+│       ├── workflow-04-hot-lead-email.png
+│       └── workflow-04-error-alert.png
 ├── vercel.json
 ├── package.json
 ├── .env.example
@@ -661,7 +690,7 @@ my-portfolio/
 | `assets/og-image.jpg` | Open Graph / Twitter card preview (1200x630) | Recommended |
 | `assets/portfolio-preview.png` | README preview screenshot | Recommended |
 | `assets/resume.pdf` | Downloadable resume (optional — `/resume` page is print-ready) | Optional |
-| `assets/automation/*.png` | n8n workflow proof screenshots (28 files: 3 workflows + tool-abuse + staged gate + cancel flow + email case) | Yes (for `/automation`) |
+| `assets/automation/*.png` | n8n workflow proof screenshots (33 files: 4 workflows + tool-abuse + staged gate + cancel flow + email case + error monitor) | Yes (for `/automation`) |
 
 **Screenshot guidelines:**
 - No API keys, tokens, or credentials visible
@@ -744,6 +773,7 @@ Contact flow: Visitor → `/api/contact` → Resend → Gmail (`MAIL_TO`) → Gm
 | **Name-In-User-Message Check** | `fullName` from `$fromAI()` must appear in the user's own current message; planted note names denied before query |
 | **Unicode Word Boundaries** | `(?<![\p{L}\p{M}\p{N}_])` / `(?![\p{L}\p{M}\p{N}_])` with `iu` flags — José/علی pass, Ali vs Alié denied, Den vs Dental denied |
 | **Email Tool Hardening** | `$fromAI()` removed from `subject`/`body`, code-built plain-text email without `notes`, CRLF/format check, token-based exact match |
+| **CRM Webhook Pipeline** | `x-webhook-secret` Header Auth (`403`), phone validation (`400`), escaped `<untrusted_data>` tags, strict AI JSON whitelist, phone-keyed upsert, `Error Trigger` email alerts |
 | **Honest Reporting** | Empty-reply check run on the fixed p07check — 0/59 with 0 empty replies disclosed after the tool bug was fixed |
 
 ---

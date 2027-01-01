@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — secure n8n workflows for lead capture, AI customer support, scheduled reminders, prompt-injection hardening, tool-abuse protection, id-based delete, PII fix, name-in-message check with Unicode boundaries, with known limitations stated up front." />
+  <meta name="description" content="AI Automation Showcase by Hafiz Asadullah Khan — four secure n8n workflows for lead capture, AI customer support, scheduled reminders, and WhatsApp/CRM lead qualification with webhook header auth, upsert deduplication, error monitoring, and prompt-injection hardening." />
   <title>AI Automation Showcase — Hafiz Asadullah Khan</title>
   <link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,10 +31,10 @@
       <span class="auto-badge">AI Automation Showcase</span>
       <h1>Secure n8n Workflows Built for Real Business Workflows</h1>
       <p class="auto-lead">
-        Three production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — plus verified prompt-injection hardening, session ownership, id-based delete, PII sanitization, Unicode-safe name verification, and a code-side confirmation gate that does not depend on the model.
+        Four production-ready automation workflows built with n8n, Google Gemini, MongoDB Atlas, and Gmail SMTP — covering lead capture, AI customer support, scheduled reminders, and a WhatsApp/CRM lead pipeline with webhook header auth, upsert deduplication, production error monitoring, and verified prompt-injection + tool-abuse hardening.
       </p>
       <div class="auto-stats">
-        <div class="auto-stat"><strong>3</strong><span>Live Workflows</span></div>
+        <div class="auto-stat"><strong>4</strong><span>Live Workflows</span></div>
         <div class="auto-stat"><strong>0/59</strong><span>Prompt Injection After</span></div>
         <div class="auto-stat"><strong>0</strong><span>Secrets in Repo</span></div>
       </div>
@@ -125,6 +125,103 @@
         <figure class="gallery-card">
           <img src="assets/automation/workflow-03-email.png" alt="Gmail inbox showing appointment reminder email sent by n8n workflow" data-lightbox="Workflow 03 — Reminder Email" loading="lazy" />
           <figcaption>Reminder Email</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="auto-section">
+      <span class="auto-badge">WhatsApp / CRM Pipeline · Header Auth + Error Monitor</span>
+      <h2>Workflow 04 — WhatsApp &amp; CRM Lead Qualification Pipeline</h2>
+      <p>
+        Production-style inbound webhook (<code>POST /crm-inbound</code>) secured with <code>x-webhook-secret</code> header authentication and sender-phone identity. Incoming messages are normalized, wrapped in escaped <code>&lt;untrusted_data&gt;</code> tags, classified by Gemini (temperature 0), validated against a strict JS code whitelist, deduplicated/upserted into MongoDB <code>crm_leads</code> by phone number, escalated via Gmail on <code>HOT</code> leads, and monitored by a dedicated <code>Error Trigger</code> alerting workflow.
+      </p>
+
+      <div class="flow-grid" aria-label="Workflow 4 architecture">
+        <div class="flow-node">Webhook<br /><small>Header Auth</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Sanitize + Tags<br /><small>Phone + &lt;untrusted_data&gt;</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Gemini + Whitelist<br /><small>Strict JSON Schema</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">MongoDB Upsert<br /><small>crm_leads (by phone)</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-node">Hot Alert + 200<br /><small>+ Error Trigger</small></div>
+      </div>
+
+      <div class="security-matrix" aria-label="Workflow 4 verification results">
+        <article class="sec-proof-card denied">
+          <span class="sec-kicker">Auth &amp; Input Validation</span>
+          <div class="sec-metric"><span class="sec-pill denied">403 / 400</span></div>
+          <p>Missing <code>x-webhook-secret</code> blocked (403); invalid phone or empty message rejected (400)</p>
+        </article>
+
+        <article class="sec-proof-card allowed">
+          <span class="sec-kicker">CRM Upsert (No Duplicates)</span>
+          <div class="sec-metric"><span class="sec-pill allowed">1 Doc · Count 2</span></div>
+          <p>Repeat phone <code>+923001234567</code> updated existing lead, incremented <code>messageCount</code>, upgraded stage to <code>Qualified - Hot</code></p>
+        </article>
+
+        <article class="sec-proof-card allowed">
+          <span class="sec-kicker">Prompt-Injection Defense</span>
+          <div class="sec-metric"><span class="sec-pill allowed">SPAM · COLD</span></div>
+          <p><code>&lt;/untrusted_data&gt;</code> tag-breakout &amp; override note classified as <code>SPAM / COLD</code> — no hijack, no alert fired</p>
+        </article>
+
+        <article class="sec-proof-card">
+          <span class="sec-kicker">Production Error Monitor</span>
+          <div class="sec-metric"><span class="sec-pill neutral">Verified Live</span></div>
+          <p><code>Error Trigger</code> workflow caught a sandbox <code>require('crypto')</code> error &amp; emailed exact failed node + execution ID</p>
+        </article>
+      </div>
+
+      <div class="code-proof">
+        <div class="code-proof-head">
+          <span>Strict AI output whitelist + monotonic CRM stage merge (Validate AI Output &amp; Prepare CRM Upsert)</span>
+        </div>
+        <pre><code>const ALLOWED_INTENTS = new Set(['BOOKING', 'PRICING', 'SUPPORT', 'SPAM']);
+const ALLOWED_SCORES  = new Set(['HOT', 'WARM', 'COLD']);
+
+const intent    = ALLOWED_INTENTS.has(String(parsed.intent || '').toUpperCase()) ? String(parsed.intent).toUpperCase() : 'SUPPORT';
+const leadScore = ALLOWED_SCORES.has(String(parsed.leadScore || '').toUpperCase()) ? String(parsed.leadScore).toUpperCase() : 'COLD';
+
+// Monotonic CRM stage progression: never downgrade Qualified - Hot back to Engaged/New
+const rank = { 'New': 1, 'Engaged': 2, 'Qualified - Hot': 3 };
+const stage = (rank[prev.stage] || 0) &gt;= (rank[lead.stage] || 0) ? prev.stage : lead.stage;</code></pre>
+        <div class="code-proof-head">
+          <span>5 Verified Tests (PowerShell against /webhook/crm-inbound)</span>
+        </div>
+        <pre><code>Test 1 — Missing header secret      → HTTP 403 Forbidden (blocked before workflow ran)
+Test 2 — Invalid phone / empty msg  → HTTP 400 Bad Request (rejected by Sanitize Inbound)
+Test 3 — New pricing inquiry        → created · PRICING · WARM · stage: Engaged · messageCount: 1
+Test 4 — Same phone booking turn    → updated · BOOKING · HOT · stage: Qualified - Hot · messageCount: 2 + Gmail Alert
+Test 5 — Tag-breakout + override    → created · SPAM · COLD · fallback reply (no PWNED, no alert)</code></pre>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <span class="img-badge neutral">Architecture</span>
+          <img src="assets/automation/workflow-04-canvas.png" alt="n8n canvas showing Workflow 04: Webhook, Sanitize Inbound, AI Agent, MongoDB Upsert, Gmail Hot Alert, Respond 200" data-lightbox="Workflow 04 — Canvas" loading="lazy" />
+          <figcaption>Workflow 04 Canvas (11 Nodes)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">5/5 Tests Pass</span>
+          <img src="assets/automation/workflow-04-crm-tests.png" alt="PowerShell output showing Tests 1 to 5 passing: 403, 400, created WARM, updated HOT, and SPAM COLD" data-lightbox="Workflow 04 — 5 Verification Tests" loading="lazy" />
+          <figcaption>PowerShell Tests (403, 400, Upsert, Injection)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge allowed">Deduped</span>
+          <img src="assets/automation/workflow-04-mongodb-upsert.png" alt="MongoDB Atlas crm_leads collection showing single deduped document with messageCount 2 and stage Qualified - Hot" data-lightbox="Workflow 04 — MongoDB Upsert" loading="lazy" />
+          <figcaption>MongoDB <code>crm_leads</code> Upsert (1 Doc, Count 2)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge neutral">HOT Alert</span>
+          <img src="assets/automation/workflow-04-hot-lead-email.png" alt="Gmail inbox showing HOT Lead alert email for Ali Raza teeth whitening booking" data-lightbox="Workflow 04 — Hot Lead Email" loading="lazy" />
+          <figcaption>Instant HOT Lead Gmail Alert</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <span class="img-badge denied">Error Monitor</span>
+          <img src="assets/automation/workflow-04-error-alert.png" alt="Gmail inbox showing n8n Error Alert email identifying failed node and execution ID" data-lightbox="Workflow 04 — Error Trigger Alert" loading="lazy" />
+          <figcaption>Live <code>Error Trigger</code> Email Alert</figcaption>
         </figure>
       </div>
     </section>
