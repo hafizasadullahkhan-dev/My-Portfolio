@@ -49,7 +49,7 @@ A security-first personal portfolio and AI automation showcase built with pure H
 - **Serverless contact API** — Resend HTTP API with origin check, honeypot, min fill time, rate limiting, XSS + CRLF stripping
 - **Dark / Light theme** — zero flash on load via `js/theme-init.js`
 - **Print-ready resume** — A4 layout, CSP-safe (external JS only, no inline handlers)
-- **AI Automation Showcase** — dedicated `automation.html` documenting all three n8n workflows with proof screenshots, security proof cards, code proof blocks, and lightbox gallery
+- **AI Automation Showcase** — dedicated `automation.html` documenting all four n8n workflows with proof screenshots, security proof cards, code proof blocks, and lightbox gallery
 - **Prompt-injection hardened bot** — 5/63 attacks through before hardening; 0/59 after on the fixed p07check tool (59 graded, 0 empty replies); 0/17 on direct-override rerun; 0/5 on hand-rephrased novel patterns
 - **Tool-abuse protection** — cross-session cancel blocked in code (`deletedCount: 0`, `status: denied`), owner-session cancel allowed (`deletedCount: 1`, `status: cancelled`)
 - **Session identity binding** — `sessionId` always taken from Chat Trigger expression, never from `$fromAI()`
@@ -93,7 +93,7 @@ A security-first personal portfolio and AI automation showcase built with pure H
 
 ## AI Automation Showcase
 
-Three live n8n workflows documented on the `/automation` page with full proof screenshots, security proof cards, and code proof blocks.
+Four live n8n workflows documented on the `/automation` page with full proof screenshots, security proof cards, and code proof blocks.
 
 ### Workflow 01 — SMB Lead Capture (Form Trigger)
 
